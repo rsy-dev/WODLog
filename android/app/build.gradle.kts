@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -10,6 +11,26 @@ val signingPropertiesFile = rootProject.file("key.properties")
 val signingProperties = Properties().apply {
     if (signingPropertiesFile.exists()) {
         signingPropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+val dartDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
+    .split(',')
+    .filter { it.isNotBlank() }
+    .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8).split('=', limit = 2) }
+    .filter { it.size == 2 }
+    .associate { it[0] to it[1] }
+val adMobAppId = dartDefines["ADMOB_ANDROID_APP_ID"].orEmpty()
+val adMobBannerUnit = dartDefines["ADMOB_ANDROID_BANNER_UNIT"].orEmpty()
+if (adMobAppId.isNotEmpty() || adMobBannerUnit.isNotEmpty()) {
+    require(dartDefines["ADMOB_DEVICE_QA"] != "true") {
+        "Production Android ad IDs cannot be set in a device-test build."
+    }
+    require(Regex("""ca-app-pub-\d{16}~\d{10}""").matches(adMobAppId) &&
+        Regex("""ca-app-pub-\d{16}/\d{10}""").matches(adMobBannerUnit) &&
+        adMobAppId.substringBefore('~') == adMobBannerUnit.substringBefore('/') &&
+        !adMobAppId.startsWith("ca-app-pub-3940256099942544")) {
+        "Provide matching production Android AdMob app and banner IDs."
     }
 }
 
@@ -26,6 +47,8 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "dev.rsy.wodlog"
+        manifestPlaceholders["adMobAppId"] =
+            adMobAppId.ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

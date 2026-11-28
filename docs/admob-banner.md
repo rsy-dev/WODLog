@@ -61,3 +61,20 @@ Builds and simulator installs are local only; no release workflow is triggered.
 The resolved plugin is `google_mobile_ads` 9.2.0. Its public API recommends
 `getLargeAnchoredAdaptiveBannerAdSize` over the deprecated current-orientation
 method; both size to the available width rather than using a fixed 320×50 slot.
+
+## Android production candidate
+
+Supply the matching Android app and banner unit IDs with the build defines
+`ADMOB_ANDROID_APP_ID` and `ADMOB_ANDROID_BANNER_UNIT`. A production build
+rejects sample publisher IDs or a combination with `ADMOB_DEVICE_QA=true`.
+Without these production defines, the default release keeps live ads disabled.
+
+Android updates UMP consent information on launch and presents a form when the
+SDK requires it. The home banner waits for `canRequestAds()` before initializing
+Mobile Ads, and failures leave the banner hidden. When UMP requires privacy
+options, Settings exposes the form and the banner is removed while it is open.
+
+Before uploading a live configuration, verify the store account, app ownership,
+public developer website and app-ads.txt, regional consent messages, audience and
+the final SDK disclosures. Exercise consent, refusal and withdrawal on test
+devices. The banner remains one scroll item at the very end of Today.

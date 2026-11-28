@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'ad_consent.dart';
+
 /// No production ad path until real app/unit IDs and consent are configured.
 String? testBannerUnit({
   required TargetPlatform platform,
@@ -25,12 +27,14 @@ class HomeBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unit = testBannerUnit(
+    final testUnit = testBannerUnit(
       platform: defaultTargetPlatform,
       web: kIsWeb,
       debug: kDebugMode || const bool.fromEnvironment('ADMOB_DEVICE_QA'),
       enabled: const bool.fromEnvironment('ADMOB_TEST_ADS', defaultValue: true),
     );
+    final live = testUnit == null && liveAndroidAdsConfigured;
+    final unit = testUnit ?? (live ? androidBannerUnit : null);
     // Inactive navigation branches must not keep refreshing invisible ads.
     if (unit == null ||
         !TickerMode.valuesOf(context).enabled ||
@@ -38,6 +42,24 @@ class HomeBanner extends StatelessWidget {
         MediaQuery.sizeOf(context).height < 600) {
       return const SizedBox.shrink();
     }
+    if (!live) return _AdaptiveBanner(unit: unit, live: false);
+    return ListenableBuilder(
+      listenable: adConsent,
+      builder: (context, _) => adConsent.adsAllowed == false
+          ? const SizedBox.shrink()
+          : _AdaptiveBanner(unit: unit, live: true),
+    );
+  }
+}
+
+class _AdaptiveBanner extends StatelessWidget {
+  const _AdaptiveBanner({required this.unit, required this.live});
+
+  final String unit;
+  final bool live;
+
+  @override
+  Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (!constraints.hasBoundedWidth) return const SizedBox.shrink();
@@ -47,6 +69,7 @@ class HomeBanner extends StatelessWidget {
           key: ValueKey((unit, width, MediaQuery.orientationOf(context))),
           unit: unit,
           width: width,
+          live: live,
         );
       },
     );
@@ -54,9 +77,15 @@ class HomeBanner extends StatelessWidget {
 }
 
 class _Banner extends StatefulWidget {
-  const _Banner({required this.unit, required this.width, super.key});
+  const _Banner({
+    required this.unit,
+    required this.width,
+    required this.live,
+    super.key,
+  });
   final String unit;
   final int width;
+  final bool live;
 
   @override
   State<_Banner> createState() => _BannerState();
@@ -76,6 +105,11 @@ class _BannerState extends State<_Banner> {
 
   Future<void> _load() async {
     try {
+      if (widget.live &&
+          !(adConsent.adsAllowed ?? await adConsent.initialize())) {
+        return;
+      }
+      if (!mounted) return;
       if (!_initialized) {
         await (_initialization ??= MobileAds.instance.initialize());
         _initialized = true;
