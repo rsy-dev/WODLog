@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 import '../../../app/wodlog_theme.dart';
 import '../../../core/database/app_database.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ads/home_banner.dart';
 import '../../settings/display_preferences.dart';
 import 'wod_library_sheet.dart';
 import 'wod_blocks_section.dart';
@@ -65,190 +66,214 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(
-            20,
-            20,
-            20,
-            16 + MediaQuery.paddingOf(context).bottom,
-          ),
+        child: Column(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  20,
+                  20,
+                  16 + MediaQuery.paddingOf(context).bottom,
+                ),
+                children: [
+                  Row(
                     children: [
-                      Text(
-                        l10n.workoutDate(
-                          _formatDisplayDate(_selectedDate, context),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.workoutDate(
+                                _formatDisplayDate(_selectedDate, context),
+                              ),
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              isToday ? l10n.todayWodTitle : l10n.workoutLog,
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(fontSize: 31),
+                            ),
+                          ],
                         ),
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(fontWeight: FontWeight.w700),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        isToday ? l10n.todayWodTitle : l10n.workoutLog,
-                        style: Theme.of(context).textTheme.headlineMedium
-                            ?.copyWith(fontSize: 31),
+                      IconButton(
+                        tooltip: l10n.chooseDate,
+                        constraints: const BoxConstraints(
+                          minWidth: 48,
+                          minHeight: 48,
+                        ),
+                        onPressed: _chooseDate,
+                        icon: const Icon(Icons.calendar_month_outlined),
                       ),
                     ],
                   ),
-                ),
-                IconButton(
-                  tooltip: l10n.chooseDate,
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
-                  ),
-                  onPressed: _chooseDate,
-                  icon: const Icon(Icons.calendar_month_outlined),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(48, 56),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 16,
-                      ),
-                    ),
-                    onPressed: _startWorkout,
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.recordWod, textAlign: TextAlign.center),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                PopupMenuButton<int>(
-                  tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-                  constraints: const BoxConstraints(
-                    minWidth: 200,
-                    maxWidth: 320,
-                  ),
-                  icon: const Icon(Icons.more_horiz),
-                  style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-                  onSelected: (action) async {
-                    switch (action) {
-                      case 0:
-                        final template = await showWodLibrary(context);
-                        if (template != null && mounted) {
-                          await _startWorkout(template.name);
-                        }
-                      case 1:
-                        if (mounted) {
-                          showPastWods(context, recent ?? []);
-                        }
-                      case 2:
-                        context.go('/progress');
-                    }
-                  },
-                  itemBuilder: (context) => [
-                    for (final (index, item) in [
-                      (l10n.homeBenchmarks, Icons.fitness_center),
-                      (l10n.homeRepeatWod, Icons.replay),
-                      (l10n.homeWodPr, Icons.trending_up),
-                    ].indexed)
-                      PopupMenuItem(
-                        value: index,
-                        height: 48,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Row(
-                            children: [
-                              ExcludeSemantics(child: Icon(item.$2)),
-                              const SizedBox(width: 12),
-                              Expanded(child: Text(item.$1)),
-                            ],
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(48, 56),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 16,
+                            ),
+                          ),
+                          onPressed: _startWorkout,
+                          icon: const Icon(Icons.add),
+                          label: Text(
+                            l10n.recordWod,
+                            textAlign: TextAlign.center,
                           ),
                         ),
                       ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    isToday
-                        ? l10n.wodRecentRecords
-                        : _formatDisplayDate(_selectedDate, context),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.wodViewAll,
-                  onPressed: () => context.go('/history'),
-                  icon: Icon(
-                    Directionality.of(context) == TextDirection.rtl
-                        ? Icons.chevron_left
-                        : Icons.chevron_right,
-                  ),
-                ),
-              ],
-            ),
-            if (sessions.value case final currentSessions?)
-              WodRecordList(
-                sessions: isToday
-                    ? [
-                        ...currentSessions,
-                        for (final item in (recent ?? const <WorkoutSession>[]))
-                          if (item.workoutDate != _formatDate(today)) item,
-                      ]
-                    : currentSessions,
-                limit: isToday ? 3 : null,
-              ),
-            const SizedBox(height: 24),
-            Card(
-              margin: EdgeInsets.zero,
-              clipBehavior: Clip.antiAlias,
-              child: ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 8,
-                ),
-                childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                title: Text(l10n.lastSevenDays),
-                children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      [
-                        l10n.weeklyGoal,
-                        if (activityReady && goal != null)
-                          '${number.format(days.length)} / ${number.format(goal)}',
-                      ].join(' · '),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      // Wrap instead of shrinking interactive dates below 48 px.
-                      final dayWidth = (constraints.maxWidth / 7).clamp(
-                        48.0 * MediaQuery.textScalerOf(context).scale(14) / 14,
-                        double.infinity,
-                      );
-                      return Wrap(
-                        runSpacing: 12,
-                        children: [
-                          for (final date in dates)
-                            SizedBox(
-                              width: dayWidth,
-                              child: _dayChip(context, date, days, locale),
+                      const SizedBox(width: 8),
+                      PopupMenuButton<int>(
+                        tooltip: MaterialLocalizations.of(context)
+                            .moreButtonTooltip,
+                        constraints: const BoxConstraints(
+                          minWidth: 200,
+                          maxWidth: 320,
+                        ),
+                        icon: const Icon(Icons.more_horiz),
+                        style: IconButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                        onSelected: (action) async {
+                          switch (action) {
+                            case 0:
+                              final template = await showWodLibrary(context);
+                              if (template != null && mounted) {
+                                await _startWorkout(template.name);
+                              }
+                            case 1:
+                              if (mounted) {
+                                showPastWods(context, recent ?? []);
+                              }
+                            case 2:
+                              context.go('/progress');
+                          }
+                        },
+                        itemBuilder: (context) => [
+                          for (final (index, item) in [
+                            (l10n.homeBenchmarks, Icons.fitness_center),
+                            (l10n.homeRepeatWod, Icons.replay),
+                            (l10n.homeWodPr, Icons.trending_up),
+                          ].indexed)
+                            PopupMenuItem(
+                              value: index,
+                              height: 48,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                child: Row(
+                                  children: [
+                                    ExcludeSemantics(child: Icon(item.$2)),
+                                    const SizedBox(width: 12),
+                                    Expanded(child: Text(item.$1)),
+                                  ],
+                                ),
+                              ),
                             ),
                         ],
-                      );
-                    },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isToday
+                              ? l10n.wodRecentRecords
+                              : _formatDisplayDate(_selectedDate, context),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: l10n.wodViewAll,
+                        onPressed: () => context.go('/history'),
+                        icon: Icon(
+                          Directionality.of(context) == TextDirection.rtl
+                              ? Icons.chevron_left
+                              : Icons.chevron_right,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (sessions.value case final currentSessions?)
+                    WodRecordList(
+                      sessions: isToday
+                          ? [
+                              ...currentSessions,
+                              for (final item
+                                  in (recent ?? const <WorkoutSession>[]))
+                                if (item.workoutDate != _formatDate(today))
+                                  item,
+                            ]
+                          : currentSessions,
+                      limit: isToday ? 3 : null,
+                    ),
+                  const SizedBox(height: 24),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    clipBehavior: Clip.antiAlias,
+                    child: ExpansionTile(
+                      tilePadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 8,
+                      ),
+                      childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                      title: Text(l10n.lastSevenDays),
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            [
+                              l10n.weeklyGoal,
+                              if (activityReady && goal != null)
+                                '${number.format(days.length)} / ${number.format(goal)}',
+                            ].join(' · '),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            // Wrap instead of shrinking interactive dates below 48 px.
+                            final dayWidth = (constraints.maxWidth / 7).clamp(
+                              48.0 *
+                                  MediaQuery.textScalerOf(context).scale(14) /
+                                  14,
+                              double.infinity,
+                            );
+                            return Wrap(
+                              runSpacing: 12,
+                              children: [
+                                for (final date in dates)
+                                  SizedBox(
+                                    width: dayWidth,
+                                    child: _dayChip(
+                                      context,
+                                      date,
+                                      days,
+                                      locale,
+                                    ),
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
+            const HomeBanner(),
           ],
         ),
       ),
