@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WODLog 기록 UI 목업</title>
+<title>Setvoryn 기록 UI 목업</title>
 <style>
   :root {
     color-scheme: light;
@@ -93,7 +93,7 @@
 <body>
 <div class="shell">
   <header class="topbar" id="header"></header>
-  <main id="screen" aria-label="WODLog 화면"></main>
+  <main id="screen" aria-label="Setvoryn 화면"></main>
   <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
 </div>
 <script>
@@ -156,7 +156,7 @@ function go(next) {
 function render() {
   const menu=[['today','오늘','today'],['history','기록','history'],['progress','성장','trend'],['library','라이브러리','library']];
   const nested=['session','editor','settings'].includes(view) || (view==='library' && destination==='session');
-  header.innerHTML=(nested?'<button class="icon-button" aria-label="뒤로" data-action="back">'+icon('back')+'</button>':'<div class="brand"><span class="brandmark">'+icon('barbell')+'</span>WODLog</div>')+
+  header.innerHTML=(nested?'<button class="icon-button" aria-label="뒤로" data-action="back">'+icon('back')+'</button>':'<div class="brand"><span class="brandmark">'+icon('barbell')+'</span>Setvoryn</div>')+
     '<div class="top-actions"><button class="icon-button" aria-label="중량 단위 설정" data-action="settings">'+unit+'</button></div>';
   nav.innerHTML=menu.map(([key,label,glyph])=>'<button type="button" data-action="tab:'+key+'" '+(view===key?'aria-current="page"':'')+'>'+icon(glyph)+label+'</button>').join('');
   const pages={today:todayPage,history:historyPage,session:sessionPage,library:libraryPage,editor:editorPage,progress:progressPage,settings:settingsPage};

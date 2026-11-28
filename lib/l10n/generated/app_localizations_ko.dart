@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'WODLog';
+  String get appTitle => 'Setvoryn';
 
   @override
   String get todayWorkout => '오늘 운동';

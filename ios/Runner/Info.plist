@@ -12,7 +12,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>WODLog</string>
+	<string>Setvoryn</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>ar</string>

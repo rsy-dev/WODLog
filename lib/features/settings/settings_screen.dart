@@ -55,7 +55,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ? '—'
         : number.format(display.value!.weeklyGoal);
     return Scaffold(
-      appBar: AppBar(title: const Text('WODLog')),
+      appBar: AppBar(title: Text(l10n.appTitle)),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           16,
@@ -263,7 +263,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => showLicensePage(
                     context: context,
-                    applicationName: 'WODLog',
+                    applicationName: l10n.appTitle,
                   ),
                 ),
                 ListTile(
