@@ -182,13 +182,6 @@ Future<void> showWodResultEditor(
   final compactDateLabel = DateFormat.yMd(l10n.localeName);
   String? savedWorkoutDate;
 
-  WodPrescription benchmarkDraft(String title) {
-    for (final benchmark in NamedWodCatalog.prescriptions()) {
-      if (benchmark.draft.title == title) return benchmark.draft;
-    }
-    return WodPrescription(title: title);
-  }
-
   String typeFor(WodScoreKind kind) => switch (kind) {
     WodScoreKind.roundsAndReps => 'amrap',
     WodScoreKind.intervals => 'emom',
@@ -203,7 +196,7 @@ Future<void> showWodResultEditor(
   var title =
       record?.block.title ?? initialBenchmark ?? initialDraft?.title ?? '';
   var prescription =
-      record?.prescription ?? initialDraft ?? benchmarkDraft(title);
+      record?.prescription ?? initialDraft ?? NamedWodCatalog.draftFor(title);
   void updatePrescription(Map<String, Object?> changes) {
     prescription = WodPrescription.fromJson({
       ...prescription.toJson(),
@@ -225,13 +218,6 @@ Future<void> showWodResultEditor(
   }
 
   if (repeat) prescription = NamedWodCatalog.repeatDraft(prescription);
-  final template = NamedWodCatalog.find(title);
-  if (template != null &&
-      record?.block.notes == '${template.format} · ${template.prescription}' &&
-      prescription.structure == WodStructure.unknown &&
-      prescription.scoreKind == WodScoreKind.unknown) {
-    prescription = benchmarkDraft(title);
-  }
   final originalType = switch (result?.resultType) {
     'time' => 'for_time',
     'roundsAndReps' => 'amrap',
@@ -412,7 +398,7 @@ Future<void> showWodResultEditor(
                             setState(() {
                               title = template.name;
                               titleRevision++;
-                              prescription = benchmarkDraft(title);
+                              prescription = NamedWodCatalog.draftFor(title);
                               invalidPrescriptionFields.clear();
                               prescriptionExpanded = false;
                               version = prescription.version;

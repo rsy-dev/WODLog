@@ -240,6 +240,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             child: Column(
               children: [
                 ListTile(
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(
+                    MaterialLocalizations.of(context).licensesPageTitle,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: 'WODLog',
+                  ),
+                ),
+                ListTile(
                   leading: const Icon(
                     Icons.fitness_center,
                     color: WodLogColors.navy,

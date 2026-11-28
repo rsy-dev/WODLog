@@ -355,8 +355,8 @@ const english = {
   "7일 운동 목표": "Weekly workout goal",
   "샘플 기록 지우기": "Remove sample records",
   "도움말": "Resources",
-  "크로스핏 동작": "Movement library",
-  "WOD 용어": "CrossFit glossary",
+  "기능성 운동 동작": "Movement library",
+  "WOD 용어": "Workout glossary",
   "근력 기록": "Strength log",
   "운동과 세트 입력": "Movements and sets",
   "기록 수정": "Edit workout",
@@ -393,7 +393,7 @@ const english = {
   "＋ 동작 추가": "+ Add movement",
   "동작 찾기": "Find a movement",
   "WOD 원문 붙여넣기": "Paste a WOD",
-  "CrossFit WOD의 운동 부분을 복사해서 붙여넣으세요.": "Copy and paste the workout section from CrossFit.",
+  "운동 설명을 복사해서 붙여넣으세요.": "Paste the workout description.",
   "WOD 원문": "WOD text",
   "초안 채우기": "Fill draft",
   "수행한 레벨": "Level performed",
@@ -502,7 +502,7 @@ const english = {
   "Metabolic conditioning · 대사 컨디셔닝": "Metabolic conditioning",
   "처방된 중량, 동작, 반복 수 기준을 그대로 수행": "Perform the prescribed loads, movements and repetitions.",
   "중량, 반복 수 또는 동작을 조정해 수행": "Modify the load, repetitions or movements.",
-  "CrossFit Open의 기초 수준 버전": "Foundational division of the CrossFit Open.",
+  "운동의 기초 수준 버전": "Beginner variation of a workout.",
   "운동을 종료하는 제한 시간": "The limit at which the workout ends.",
   "동점 비교에 쓰는 지정 구간 시간": "Elapsed time at a designated checkpoint, used to break ties.",
   "한 동작의 정해진 양을 마친 뒤 다음 동작으로 진행": "Complete the prescribed amount of one movement before moving on.",
@@ -667,7 +667,7 @@ const terms = [
   ...Object.entries(formatHints),
   ["Rx","처방된 중량, 동작, 반복 수 기준을 그대로 수행"],
   ["Scaled","중량, 반복 수 또는 동작을 조정해 수행"],
-  ["Foundations","CrossFit Open의 기초 수준 버전"],
+  ["Foundations","운동의 기초 수준 버전"],
   ["Time Cap","운동을 종료하는 제한 시간"],["Tiebreak","동점 비교에 쓰는 지정 구간 시간"],
   ["Chipper","한 동작의 정해진 양을 마친 뒤 다음 동작으로 진행"],
   ["Couplet / Triplet","두 동작 / 세 동작으로 구성된 와드"],["Ladder","반복 수나 중량이 단계적으로 변하는 구성"],
@@ -1251,7 +1251,7 @@ function settingsPage() {
     segments("unit",[["kg","킬로그램 (kg)"],["lb","파운드 (lb)"]],data.unit,"기록 단위")+'</section>'+
     '<section class="card"><button class="setting-row" data-action="calculator">중량 계산기 <span aria-hidden="true">›</span></button></section>'+
     '<section class="card"><label class="setting-row">7일 운동 목표<select id="goal">'+options(Array.from({length:7},(_,i)=>[String(i+1),(i+1)+(locale==="en"?" days":"일")]),String(data.goal))+'</select></label></section>'+
-    '<section class="card"><h2>'+tr("도움말")+'</h2><div class="actions"><button class="secondary" data-action="movements">'+tr("크로스핏 동작")+'</button><button class="secondary" data-action="terms">'+tr("WOD 용어")+'</button></div></section>'+
+    '<section class="card"><h2>'+tr("도움말")+'</h2><div class="actions"><button class="secondary" data-action="movements">'+tr("기능성 운동 동작")+'</button><button class="secondary" data-action="terms">'+tr("WOD 용어")+'</button></div></section>'+
     '<section class="card"><button class="setting-row setting-delete" data-action="remove-demo">샘플 기록 지우기 <span aria-hidden="true">›</span></button></section></div>';
 }
 function render() {
@@ -1394,7 +1394,7 @@ function movementPicker(selectable) {
     (selectable?'<button class="quiet custom-movement" type="button" data-action="custom-move">'+tr("동작 직접 입력")+'</button>':"")+'</section>';
 }
 function showMovementLibrary() {
-  show("크로스핏 동작",movementPicker(false));
+  show("기능성 운동 동작",movementPicker(false));
   updateMovementLibrary();
 }
 function openMovementPicker(target) {
@@ -1449,7 +1449,7 @@ function updateMovementLibrary() {
 }
 function importFields(record) {
   return '<details class="wide wod-import"><summary>'+tr("WOD 원문 붙여넣기")+'</summary>'+
-    '<p class="hint">'+tr("CrossFit WOD의 운동 부분을 복사해서 붙여넣으세요.")+'</p>'+
+    '<p class="hint">'+tr("운동 설명을 복사해서 붙여넣으세요.")+'</p>'+
     '<label>'+tr("WOD 원문")+'<textarea name="wod-source" placeholder="4 rounds for time:\n400-meter run\n20 wall-ball shots" rows="5">'+escapeHtml(record.sourceText)+'</textarea></label>'+
     '<label hidden>'+tr("수행한 레벨")+'<select name="source-level"></select></label>'+
     '<button class="secondary" type="button" data-action="apply-wod-source">'+tr("초안 채우기")+'</button>'+

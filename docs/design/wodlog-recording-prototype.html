@@ -186,7 +186,7 @@ function sessionPage() {
     '<form id="set-form" class="stack"><div class="two"><label>중량 ('+unit+')<input name="load" type="number" min="0" step="any" inputmode="decimal" required placeholder="0"></label><label>반복<input name="reps" type="number" min="1" max="999" inputmode="numeric" required placeholder="5"></label></div>'+
     '<div class="two"><button class="secondary" type="button" data-action="copy-set" '+(session.sets.length?'':'disabled')+'>직전 값 복사</button><button class="primary" type="submit">세트 저장</button></div></form></section>'+
     '<div class="heading"><h2>WOD</h2><button class="text-button" data-action="pick">'+icon('plus')+'WOD 추가</button></div><div class="stack">'+
-    (session.wods.length?session.wods.map((wod,i)=>tile('edit:'+i,wod.name,summary(wod)+' · '+wod.variant,'clock')).join(''):'<p class="notice">최근 WOD, 공식 템플릿 또는 직접 입력으로 기록하세요.</p>')+'</div>';
+    (session.wods.length?session.wods.map((wod,i)=>tile('edit:'+i,wod.name,summary(wod)+' · '+wod.variant,'clock')).join(''):'<p class="notice">최근 WOD, 운동 예제 또는 직접 입력으로 기록하세요.</p>')+'</div>';
 }
 function libraryPage() {
   const recentKeys=new Set(sessions.flatMap(item=>item.wods.map(wod=>wod.key)));
