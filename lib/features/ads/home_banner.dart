@@ -19,7 +19,7 @@ String? testBannerUnit({
   };
 }
 
-/// One anchored banner below the home content, outside the scrolling controls.
+/// One anchored banner at the end of the home content.
 class HomeBanner extends StatelessWidget {
   const HomeBanner({super.key});
 
@@ -41,7 +41,7 @@ class HomeBanner extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (!constraints.hasBoundedWidth) return const SizedBox.shrink();
-        final width = (constraints.maxWidth - 40).floor();
+        final width = constraints.maxWidth.floor();
         if (width < 320) return const SizedBox.shrink();
         return _Banner(
           key: ValueKey((unit, width, MediaQuery.orientationOf(context))),
@@ -130,13 +130,7 @@ class _BannerState extends State<_Banner> {
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
     return Padding(
-      // Shell extends under its floating tabs; reserve that full inset too.
-      padding: EdgeInsets.fromLTRB(
-        20,
-        24,
-        20,
-        32 + MediaQuery.paddingOf(context).bottom,
-      ),
+      padding: const EdgeInsets.only(top: 24),
       child: Center(
         heightFactor: 1,
         child: SizedBox(

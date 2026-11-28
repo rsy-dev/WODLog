@@ -100,7 +100,7 @@ void main() {
       host(active: false),
       host(keyboard: 300),
       host(height: 400),
-      host(width: 320),
+      host(width: 319),
     ]) {
       await tester.pumpWidget(widget);
       await tester.pump();

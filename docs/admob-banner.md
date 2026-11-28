@@ -10,9 +10,9 @@ loads, or after load failure, its slot occupies no space. Ads never gate logging
 
 ## Safe defaults
 
-Only Android and iOS **debug** builds request Google's dedicated test ads.
+Android and iOS debug builds request Google's dedicated test ads. A locally signed device QA build can explicitly opt in to the same sample ads with `--dart-define=ADMOB_DEVICE_QA=true`. Keep this define disabled in store builds.
 `flutter run --dart-define=ADMOB_TEST_ADS=false` disables them for local QA.
-Profile/release, web and desktop builds do not initialize or request ads.
+Without the device QA define, profile and release builds do not initialize or request ads. Web and desktop never request ads.
 There is deliberately no production ID override or live-ad activation switch.
 The checked-in native app IDs and Dart banner IDs are Google's public samples,
 not credentials. Do not replace them merely to test ads; never click live ads.
