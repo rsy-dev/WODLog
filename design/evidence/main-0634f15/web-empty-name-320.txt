@@ -1,0 +1,5 @@
+            - textbox "WOD 이름" [ref=e1239]
+            - textbox "완주 시간 (분:초)" [ref=e1240]: 6:15
+            - textbox "WOD 이름" [ref=e1239]
+            - textbox "완주 시간 (분:초)" [ref=e1240]: 6:15
+        - StaticText "운동 유형에 맞는 결과를 입력해 주세요."

@@ -7,50 +7,50 @@
 <style>
 :root{color-scheme:light;--ink:#162035;--muted:#657187;--blue:#345cf3;--bg:#f3f5f9;--line:#e9edf4;--surface:white}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em}
+body{margin:0;background:var(--bg);color:var(--ink);font:0.9375rem/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em}
 button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7994ff;outline-offset:3px}
 button{border:0;color:inherit;background:transparent}h1,h2,h3,p{margin:0}
 body{background:#e6eaf3}
 .shell{--app-width:440px;position:relative;display:flex;flex-direction:column;width:min(100%,var(--app-width));min-height:100dvh;margin:auto;background:var(--bg);box-shadow:0 0 70px #24304b20}
-.app-header{display:flex;align-items:center;gap:8px;padding:15px 18px 8px;font-size:18px;font-weight:850;letter-spacing:-.06em}
-.mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--blue);color:white;font-size:15px;letter-spacing:-.1em;padding-right:1px}
+.app-header{display:flex;align-items:center;gap:8px;padding:15px 18px 8px;font-size:1.125rem;font-weight:850;letter-spacing:-.06em}
+.mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--blue);color:white;font-size:0.9375rem;letter-spacing:-.1em;padding-right:1px}
 aside{position:fixed;z-index:3;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,var(--app-width));padding:5px 8px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.navitem{border-radius:10px;color:var(--muted);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;font-size:12px}.navitem[aria-current=page]{background:#edf1ff;color:#284ee0}.navicon{font-size:21px;width:24px;text-align:center;line-height:1}
+.navitem{border-radius:10px;color:var(--muted);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;font-size:0.75rem}.navitem[aria-current=page]{background:#edf1ff;color:#284ee0}.navicon{font-size:1.3125rem;width:24px;text-align:center;line-height:1}
 main{width:100%;padding:8px 16px 87px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.date{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:3px}
-h1{font-size:34px;letter-spacing:-.065em;line-height:1.2}h2{font-size:21px;letter-spacing:-.055em}h3{font-size:15px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.date{color:var(--muted);font-size:0.8125rem;font-weight:700;margin-bottom:3px}
+h1{font-size:2.125rem;letter-spacing:-.065em;line-height:1.2}h2{font-size:1.3125rem;letter-spacing:-.055em}h3{font-size:0.9375rem}
 .primary,.secondary,.quiet,.inverse,.danger{border-radius:11px;padding:10px 15px;font-weight:750;white-space:nowrap}.primary{color:white;background:var(--blue)}.secondary{background:#edf1ff;color:#2d50d7}.quiet{color:var(--muted);padding-inline:8px}.inverse{background:#fff;color:#243ecc}.danger{background:#fff0f0;color:#af3036}
-.section{margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}.card{background:var(--surface);border:1px solid #eaf0f6;border-radius:17px;padding:17px 19px;min-width:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.quick{text-align:left;display:flex;gap:10px;align-items:center;width:100%}.quick:hover,.row:hover{background:#f9faff}.quick b,.row b{display:block;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:13px}.icon{width:37px;height:37px;flex:none;display:grid;place-items:center;border-radius:11px;font-size:19px;font-weight:800;background:#eaf0ff;color:#365bed}.purple{background:#f0ebff;color:#7951d7}.mint{background:#e3f7f0;color:#1c8666}
-.columns{display:grid;grid-template-columns:1.13fr 1fr;gap:14px}.row{width:100%;display:flex;text-align:left;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0;padding-bottom:0}.row:first-child{padding-top:0}.row .end{margin-left:auto;text-align:right;max-width:42%}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border-radius:10px;text-align:center;padding:5px 2px;color:var(--muted);font-size:12px}.day b{display:block;color:var(--ink);font-size:16px}.day.today{background:#edf1ff;color:#2851df}.day.done::after{content:"";display:block;margin:1px auto 0;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.section{margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}.card{background:var(--surface);border:1px solid #eaf0f6;border-radius:17px;padding:17px 19px;min-width:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.quick{text-align:left;display:flex;gap:10px;align-items:center;width:100%}.quick:hover,.row:hover{background:#f9faff}.quick b,.row b{display:block;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:0.8125rem}.icon{width:37px;height:37px;flex:none;display:grid;place-items:center;border-radius:11px;font-size:1.1875rem;font-weight:800;background:#eaf0ff;color:#365bed}.purple{background:#f0ebff;color:#7951d7}.mint{background:#e3f7f0;color:#1c8666}
+.columns{display:grid;grid-template-columns:1.13fr 1fr;gap:14px}.row{width:100%;display:flex;text-align:left;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0;padding-bottom:0}.row:first-child{padding-top:0}.row .end{margin-left:auto;text-align:right;max-width:42%}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border-radius:10px;text-align:center;padding:5px 2px;color:var(--muted);font-size:0.75rem}.day b{display:block;color:var(--ink);font-size:1rem}.day.today{background:#edf1ff;color:#2851df}.day.done::after{content:"";display:block;margin:1px auto 0;width:5px;height:5px;border-radius:50%;background:var(--blue)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:grid;gap:5px;font-weight:700}.wide{grid-column:1/-1}
 input,textarea,select{min-width:0;width:100%;border:1px solid #dce3ee;border-radius:9px;padding:10px 11px;color:var(--ink);background:#fff}textarea{resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stack{display:grid;gap:12px}.empty{padding:18px 0;color:var(--muted)}.set{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}.chart{margin:12px 0}.chart progress{width:100%;height:12px;accent-color:var(--blue)}
 dialog{border:0;border-radius:20px;width:min(680px,calc(100% - 24px));max-height:90dvh;padding:20px;color:var(--ink);box-shadow:0 24px 95px #1726533d}dialog::backdrop{background:#13204666}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.toast{position:fixed;z-index:10;left:50%;bottom:24px;transform:translateX(-50%);background:#17233b;color:white;border-radius:12px;padding:11px 17px;box-shadow:0 8px 28px #17233b33}.toast:empty{display:none}
-h1{font-size:31px}.columns{grid-template-columns:1fr}.quick{display:grid;gap:5px;padding:10px 8px}.quick .hint{display:none}.stack .quick{display:flex;padding:12px}.stack .quick .hint{display:block}.card{padding:14px}.section{margin-top:22px}.toast{bottom:73px}.set{gap:5px}.set input{padding:8px 5px}dialog{width:min(100% - 24px,416px)}
-.segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#eef1f7;border-radius:11px;margin-top:10px}.segmented button{padding:8px 5px;border-radius:8px;color:var(--muted);font-weight:750}.segmented button[aria-pressed=true]{background:white;color:#284ee0;box-shadow:0 1px 5px #17265314}.conversion{display:block;margin-top:10px;padding:10px 12px;border-radius:10px;background:#edf1ff;color:#284ee0;font-size:19px;font-weight:800;overflow-wrap:anywhere}
+h1{font-size:1.9375rem}.columns{grid-template-columns:1fr}.quick{display:grid;gap:5px;padding:10px 8px}.quick .hint{display:none}.stack .quick{display:flex;padding:12px}.stack .quick .hint{display:block}.card{padding:14px}.section{margin-top:22px}.toast{bottom:73px}.set{gap:5px}.set input{padding:8px 5px}dialog{width:min(100% - 24px,416px)}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#eef1f7;border-radius:11px;margin-top:10px}.segmented button{padding:8px 5px;border-radius:8px;color:var(--muted);font-weight:750}.segmented button[aria-pressed=true]{background:white;color:#284ee0;box-shadow:0 1px 5px #17265314}.conversion{display:block;margin-top:10px;padding:10px 12px;border-radius:10px;background:#edf1ff;color:#284ee0;font-size:1.1875rem;font-weight:800;overflow-wrap:anywhere}
 /* Color and spacing shared by the app screens. */
 :root{--ink:#1d2421;--muted:#616c65;--blue:#215c43;--bg:#fbfbf8;--line:#e5e8df;--surface:#fff}
 body{background:#e8ebe5}
 .shell{box-shadow:0 0 45px #24352b12}
-.app-header{padding:17px 20px 11px;font-size:19px}.mark{border-radius:7px;background:#215c43}
+.app-header{padding:17px 20px 11px;font-size:1.1875rem}.mark{border-radius:7px;background:#215c43}
 main{padding:15px 20px 85px}
-.top{margin-bottom:19px}.top .date{font-weight:640;margin-bottom:5px}.top .secondary{padding:8px 10px;font-size:12px}
+.top{margin-bottom:19px}.top .date{font-weight:640;margin-bottom:5px}.top .secondary{padding:8px 10px;font-size:0.75rem}
 .secondary,.navitem[aria-current=page]{background:#edf2e9;color:#215c43}.navitem[aria-current=page]{background:#eaf1e6}
 aside{background:#fbfbf8f5;backdrop-filter:blur(12px)}
 .entry{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff}
-.entry-cta{display:flex;align-items:center;width:100%;border-radius:0;min-height:57px;padding:11px 14px;gap:10px;font-size:17px;text-align:left}
-.entry-plus{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#ffffff23;font-size:22px;line-height:1}.entry-arrow{margin-left:auto;font-size:24px;line-height:1}
-.entry-shortcuts{gap:0}.entry-shortcuts .quick{padding:10px 2px;border:0;border-radius:0;text-align:center;display:flex;flex-direction:column;font-size:13px}
+.entry-cta{display:flex;align-items:center;width:100%;border-radius:0;min-height:57px;padding:11px 14px;gap:10px;font-size:1.0625rem;text-align:left}
+.entry-plus{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#ffffff23;font-size:1.375rem;line-height:1}.entry-arrow{margin-left:auto;font-size:1.5rem;line-height:1}
+.entry-shortcuts{gap:0}.entry-shortcuts .quick{padding:10px 2px;border:0;border-radius:0;text-align:center;display:flex;flex-direction:column;font-size:0.8125rem}
 .entry-shortcuts .quick+.quick{border-left:1px solid var(--line)}
-.icon,.purple,.mint{background:#edf1e9;color:#276148;border-radius:8px}.entry-shortcuts .icon{width:24px;height:24px;background:transparent;font-size:20px}.quick:hover,.row:hover{background:#f0f4ed}
-.section-head{margin-bottom:8px}h2{font-size:19px}
+.icon,.purple,.mint{background:#edf1e9;color:#276148;border-radius:8px}.entry-shortcuts .icon{width:24px;height:24px;background:transparent;font-size:1.25rem}.quick:hover,.row:hover{background:#f0f4ed}
+.section-head{margin-bottom:8px}h2{font-size:1.1875rem}
 .activity{padding:14px;border:1px solid var(--line);border-radius:14px;background:#f1f4eb}
-.week-goal{color:var(--muted);font-size:12px;white-space:nowrap}.week-goal strong{color:#215c43}
+.week-goal{color:var(--muted);font-size:0.75rem;white-space:nowrap}.week-goal strong{color:#215c43}
 .day{min-height:50px;display:grid;justify-items:center;align-content:start}.day b{width:29px;height:28px;line-height:28px;border-radius:50%}.day.today{background:transparent;color:#215c43}.day.today b{background:#215c43;color:white}.day.done::after{margin-top:2px}
 .record-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.record-list .row{padding:10px 0}
 .card{border-color:var(--line);border-radius:14px}
 .segmented{background:#eef1ea}.segmented button[aria-pressed=true]{color:#215c43;box-shadow:0 1px 4px #24352b1a}.conversion{background:#edf2e9;color:#215c43}
-@media(max-width:350px){main{padding-inline:14px}.app-header{padding-inline:14px}h1{font-size:27px}.entry-shortcuts .quick{font-size:12px}}
+@media(max-width:350px){main{padding-inline:14px}.app-header{padding-inline:14px}h1{font-size:1.6875rem}.entry-shortcuts .quick{font-size:0.75rem}}
 /* Translucent controls float above the scrolling workout content. */
 :root{
   --glass:linear-gradient(156deg,#ffffffdc 0%,#ffffff8c 54%,#f0f6edd9 100%);
@@ -94,10 +94,10 @@ nav::before{
 }
 .navitem{
   min-height:53px;gap:4px;border-radius:28px;padding:5px 3px;color:#38453e;
-  font-size:11px;letter-spacing:0;transition:color .18s;
+  font-size:0.6875rem;letter-spacing:0;transition:color .18s;
 }
 .navitem[aria-current=page]{background:transparent;color:#194c34}
-.navicon{font-size:22px}
+.navicon{font-size:1.375rem}
 .entry{border-radius:19px}
 .entry-cta{background:linear-gradient(166deg,#2d6b50,#1c5139);box-shadow:inset 0 1px 1px #ffffff40}
 .activity{border-radius:19px}
@@ -113,7 +113,7 @@ dialog{border-radius:26px;box-shadow:0 24px 95px #19392749}
 }
 /* Grouped lists, system typography and bottom sheets across the four tabs. */
 :root{--bg:#f3f4f0;--surface:#fff;--line:#e6e9e2}
-body{background:#e5e9e4;font-size:16px;letter-spacing:-.022em}
+body{background:#e5e9e4;font-size:1rem;letter-spacing:-.022em}
 .app-header{
   min-height:56px;padding-bottom:10px;gap:8px;
   background:linear-gradient(#f3f4f0f5,#f3f4f0cc);
@@ -121,9 +121,9 @@ body{background:#e5e9e4;font-size:16px;letter-spacing:-.022em}
 .app-header .mark{width:25px;height:25px}
 main{padding-top:11px}
 .top {margin-bottom:17px}
-h1{font-size:34px;line-height:1.12;font-weight:780}
+h1{font-size:2.125rem;line-height:1.12;font-weight:780}
 h2{font-weight:750}
-.date{font-size:12px;letter-spacing:0}
+.date{font-size:0.75rem;letter-spacing:0}
 .entry-cta{min-height:59px}
 .entry-shortcuts .quick{min-height:63px}
 .icon{width:34px;height:34px}
@@ -137,12 +137,12 @@ h2{font-weight:750}
 .setting-row{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:10px;font-weight:620;text-align:left}
 .setting-row select{width:auto;border:0;background:transparent;color:#215c43;text-align:right}
 .setting-delete{color:#a7343e;padding:0}
-.setting-delete span{color:var(--muted);font-size:23px}
+.setting-delete span{color:var(--muted);font-size:1.4375rem}
 .segmented{border-radius:10px;padding:3px;background:#ebeee9;margin-top:10px}
 .segmented button{min-height:36px;border-radius:7px}
 .segmented button[aria-pressed=true]{box-shadow:0 1px 3px #24352b28}
 input,textarea,select{background:#f5f6f3;border-color:#e9ece6;border-radius:10px}
-input,textarea,select{font-size:16px}
+input,textarea,select{font-size:1rem}
 .conversion{background:#eef3eb;border-radius:12px}
 [data-screen="history"] #search{border-radius:13px}
 [data-screen="history"] .row,[data-screen="progress"] .row{min-height:56px}
@@ -157,7 +157,7 @@ dialog[open]{animation:present-sheet .25s cubic-bezier(.2,.7,.25,1)}
 dialog::backdrop{background:#18292450;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sheet-grabber{width:36px;height:4px;background:#b7c0b7;border-radius:3px;margin:0 auto 10px}
 .dialog-head{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:13px}
-.dialog-head h2{font-size:21px}
+.dialog-head h2{font-size:1.3125rem}
 .dialog-head .quiet{min-width:34px;min-height:34px;padding:0}
 #dialog-body .stack .quick{min-height:54px}
 @keyframes present-sheet{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
@@ -180,28 +180,28 @@ nav::before{background:linear-gradient(155deg,#eee8de,#ddd8cf);box-shadow:inset 
 .icon,.purple,.mint,.secondary,.conversion{background:#eeebe6;color:#333336}
 .segmented,.score-fields{background:#eeebe6}
 .segmented button[aria-pressed=true]{color:#292b2d}
-.pr-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:5px;color:#79280f;background:#fce6d8;font-size:11px;font-weight:850;letter-spacing:.025em;vertical-align:middle}
-.score-fields{padding:12px;border-radius:12px}.sheet-message{margin-bottom:10px;color:#a32e13;font-size:14px}.sheet-message:empty{display:none}.score-fields label{min-width:0}
+.pr-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:5px;color:#79280f;background:#fce6d8;font-size:0.6875rem;font-weight:850;letter-spacing:.025em;vertical-align:middle}
+.score-fields{padding:12px;border-radius:12px}.sheet-message{margin-bottom:10px;color:#a32e13;font-size:0.875rem}.sheet-message:empty{display:none}.score-fields label{min-width:0}
 .wod-move{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px 10px 12px}
-.wod-move legend{font-size:13px;font-weight:750;padding:0 5px}
+.wod-move legend{font-size:0.8125rem;font-weight:750;padding:0 5px}
 .wod-move .move-remove{position:absolute;right:4px;top:-25px;background:#fbfcf9;border-radius:50%}
 #record-form>.form-grid,#record-form .score-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
 #record-form [name="scale"]{font-size:1rem}
 .movement-picker{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff}
 #movement-picker-host:empty{display:none}
 .picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.picker-head h3{font-size:17px}
-.picker-search{font-size:13px}
+.picker-head h3{font-size:1.0625rem}
+.picker-search{font-size:0.8125rem}
 .movement-categories{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0}
-.movement-categories button{padding:6px 9px;min-height:33px;border-radius:18px;background:#eeebe6;color:#333336;font-size:12px;font-weight:730}
+.movement-categories button{padding:6px 9px;min-height:33px;border-radius:18px;background:#eeebe6;color:#333336;font-size:0.75rem;font-weight:730}
 .movement-categories button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .movement-results{max-height:min(240px,33dvh);overflow:auto;border-block:1px solid var(--line);overscroll-behavior:contain}
 .movement-results .row{min-height:50px;padding:6px 2px}
-.movement-results .end{font-size:18px;color:#a82e10}
+.movement-results .end{font-size:1.125rem;color:#a82e10}
 .movement-results .empty{padding:12px 2px}
 .custom-movement{margin-top:5px;text-align:left}
 .move-tools{text-align:right;margin-top:-8px}
-.move-tools .quiet{font-size:12px;padding:3px 0}
+.move-tools .quiet{font-size:0.75rem;padding:3px 0}
 .wod-import{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:#fff}
 .wod-import summary{font-weight:750;color:#333336;cursor:pointer}
 .wod-import[open]>*+*{margin-top:9px}
@@ -241,7 +241,7 @@ dialog,.wod-move .move-remove{background:#f9fbff}
 }
 .rep-maxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0 12px}
 .rep-maxes div{padding:9px 7px;border-radius:9px;background:var(--activity)}
-.rep-maxes dt{font-size:12px;color:var(--muted)}
+.rep-maxes dt{font-size:0.75rem;color:var(--muted)}
 .rep-maxes dd{margin:0;font-weight:750;font-variant-numeric:tabular-nums}
 .strength-estimate{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--line)}
 .strength-estimate strong{white-space:nowrap}
@@ -250,9 +250,9 @@ dialog,.wod-move .move-remove{background:#f9fbff}
 .pending-score{display:flex;align-items:center;gap:8px}
 .pending-score input{width:auto;accent-color:var(--accent)}
 .pr-group summary{cursor:pointer}
-.pr-group summary span{float:right;font-size:13px;color:var(--muted)}
+.pr-group summary span{float:right;font-size:0.8125rem;color:var(--muted)}
 .move-tools{display:flex;justify-content:flex-end;gap:4px}
-.move-tools [data-action^="move-"]{min-width:37px;min-height:36px;border-radius:8px;background:#edf3ff;font-size:16px}
+.move-tools [data-action^="move-"]{min-width:37px;min-height:36px;border-radius:8px;background:#edf3ff;font-size:1rem}
 .move-tools button:disabled{opacity:.38;cursor:default}
 dialog[open]:has(#record-form){
   display:flex;flex-direction:column;overflow:hidden;
@@ -269,6 +269,41 @@ dialog:has(#record-form) #dialog-body{min-height:0;overflow:auto;padding:3px 3px
 #sheet-actions{flex:none;margin-top:0;padding-top:9px;border-top:1px solid var(--line)}
 #sheet-actions[hidden]{display:none}
 #sheet-actions .primary{flex:1;min-height:46px}
+/* Records and editor controls shared with the current app flow. */
+.top,.section-head{flex-wrap:wrap}
+.top > *, .row > span{min-inline-size:0}
+.top .primary,.editor-tools button{white-space:normal}
+.row{text-align:start}
+.row .end{margin-left:0;margin-inline-start:auto;text-align:end;overflow-wrap:anywhere}
+.entry-cta{text-align:start;white-space:normal}
+.entry-arrow{margin-left:0;margin-inline-start:auto}
+:dir(rtl) .entry-arrow{transform:scaleX(-1)}
+.entry-shortcuts .quick+.quick{border-left:0;border-inline-start:1px solid var(--line)}
+:dir(rtl) nav::before{inset-inline-start:0;inset-inline-end:auto;transform:translateX(calc(-100% * var(--tab-index,0)))}
+.navitem{min-width:0;overflow-wrap:anywhere}
+.week{grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{min-width:0;overflow-wrap:anywhere}
+.setting-row{flex-wrap:wrap}
+.setting-row select{max-inline-size:100%}
+.dialog-head h2{min-inline-size:0;overflow-wrap:anywhere}
+.dialog-head .quiet{flex:none}
+#record-form .form-grid > label{min-inline-size:0;overflow-wrap:anywhere}
+#record-form select{max-inline-size:100%}
+.records-filter,.editor-tools{display:flex;flex-wrap:wrap;gap:8px}
+.records-filter{margin-bottom:8px}
+.records-filter button{border:1px solid var(--line);border-radius:999px;padding:.45em .85em;font-weight:750}
+.records-filter button[aria-pressed=true]{background:var(--activity);color:var(--blue)}
+.editor-tools > *{flex:1 1 10rem;min-inline-size:0}
+.editor-tools button{width:100%;min-height:48px}
+.editor-tools .wod-import summary{min-height:26px;overflow-wrap:anywhere}
+.editor-tools .wod-import[open]{flex-basis:100%}
+#source-review:empty{display:none}
+#source-review ul{margin:0;padding-inline-start:1.25em;overflow-wrap:anywhere}
+.prescription summary{font-weight:750;cursor:pointer;overflow-wrap:anywhere}
+.prescription .form-grid{margin-block-start:10px}
+.prescription .form-grid > label{grid-column:1/-1}
+#sheet-actions button{white-space:normal}
+#record-form [name="finish"],#record-form [name="tie"]{text-align:start}
 </style>
 </head>
 <body>
@@ -285,6 +320,10 @@ dialog:has(#record-form) #dialog-body{min-height:0;overflow:auto;padding:3px 3px
   <p id="sheet-message" class="sheet-message" role="status"></p>
   <div id="dialog-body"></div>
   <div id="sheet-actions" class="actions" hidden></div>
+</dialog>
+<dialog id="editor-benchmarks" aria-labelledby="editor-benchmarks-title">
+  <div class="dialog-head"><h2 id="editor-benchmarks-title"></h2><form method="dialog"><button class="quiet" aria-label="닫기">✕</button></form></div>
+  <div id="editor-benchmarks-list" class="card"></div>
 </dialog>
 <div id="toast" role="status" class="toast"></div>
 <script>
@@ -321,10 +360,18 @@ const english = {
   "직접 추가":"Custom",
   "운동 기록": "Workout log",
   "히스토리": "History",
-  "＋ 기록하기": "+ Log a workout",
+  "＋ WOD 기록하기": "+ Log a WOD",
   "검색": "Search",
   "WOD 이름, 날짜, 메모": "WOD, date or notes",
   "종류": "Type",
+  "근력 세션": "Strength sessions",
+  "운동 검색": "Search workouts",
+  "벤치마크 선택": "Choose a benchmark",
+  "WOD 이름": "WOD name",
+  "WOD 원문 검토": "Review WOD text",
+  "결과 유형": "Result type",
+  "수행 기준": "Workout standard",
+  "운동 처방": "Prescription",
   "모든 운동": "All workouts",
   "근력": "Strength",
   "표시할 운동 기록이 없어요.": "No workout entries yet.",
@@ -395,7 +442,8 @@ const english = {
   "WOD 원문 붙여넣기": "Paste a WOD",
   "CrossFit WOD의 운동 부분을 복사해서 붙여넣으세요.": "Copy and paste the workout section from CrossFit.",
   "WOD 원문": "WOD text",
-  "초안 채우기": "Fill draft",
+  "처방 적용": "Apply prescription",
+  "확인이 필요한 원문": "Source lines to review",
   "수행한 레벨": "Level performed",
   "레벨을 선택하세요": "Choose a level",
   "수행한 레벨을 먼저 선택해 주세요.": "Choose the level you performed first.",
@@ -552,10 +600,10 @@ const catalog = [
   ["더블 언더","유산소","Double Under DU"],["러닝","유산소","Run 달리기"]
 ];
 const movementCatalog = [
-  ["Air Bike", "머신", ["Fan Bike", "에어 바이크"]],
+  ["Air Bike", "머신", ["Fan Bike", "에어 바이크", "에어바이크", "AirBike"]],
   ["Air Squat", "맨몸·코어", ["Bodyweight Squat", "Squat", "에어 스쿼트"]],
   ["American Kettlebell Swing", "덤벨·케틀벨", ["American KB Swing", "Overhead Kettlebell Swing", "American KBS", "아메리칸 케틀벨 스윙"]],
-  ["Assault Bike", "머신", ["Assault AirBike", "어썰트 바이크"]],
+  ["Assault Bike", "머신", ["Assault AirBike", "AssaultBike", "어썰트 바이크", "어썰트바이크"]],
   ["Back Squat", "바벨·역도", ["Barbell Back Squat", "백 스쿼트"]],
   ["Bar Dip", "짐네스틱", []],
   ["Bar Muscle-up", "짐네스틱", ["BMU", "바 머슬업", "바머슬업"]],
@@ -582,7 +630,7 @@ const movementCatalog = [
   ["Dumbbell Push Press", "덤벨·케틀벨", ["DB Push Press"]],
   ["Dumbbell Snatch", "덤벨·케틀벨", ["DB Snatch", "Alternating Dumbbell Snatch"]],
   ["Dumbbell Thruster", "덤벨·케틀벨", ["DB Thruster"]],
-  ["Echo Bike", "머신", ["Rogue Echo Bike", "에코 바이크"]],
+  ["Echo Bike", "머신", ["Rogue Echo Bike", "EchoBike", "에코 바이크", "에코바이크"]],
   ["Front Squat", "바벨·역도", ["프론트 스쿼트"]],
   ["Goblet Squat", "덤벨·케틀벨", []],
   ["Ground-to-overhead", "바벨·역도", ["G2OH", "GTOH", "그라운드 투 오버헤드"]],
@@ -963,19 +1011,59 @@ function sourceLevels(raw) {
   const common=[], levels=[];
   let active=null;
   for (const line of raw.split(/\r?\n/)) {
-    const heading=/^\s*(Rx(?:['’]d)?(?:\s*\+)?|Scaled|Foundations?|Intermediate|Beginner|Advanced|Level\s*\d+|레벨\s*\d+)(?:\s+(?:option|workout))?\s*:?\s*$/i.exec(line);
-    if (heading) {
-      active={label:heading[1],lines:[]};
-      levels.push(active);
-    } else (active?.lines??common).push(line);
+    const heading=/^\s*((?:Rx(?:['’]d)?(?:\s*\+)?|Scaled|Foundations?|(?:Intermediate|Beginner|Advanced)(?:\s+option)?|Performance|Fitness|Wellness|(?:Lv\.?|Level|레벨)\s*[1-9]\d*))(?:\s+workout)?\s*:?\s*$/i.exec(line);
+    if (!heading) {
+      (active?.lines??common).push(line);
+      continue;
+    }
+    active={label:heading[1],lines:[]};
+    levels.push(active);
+  }
+  if (levels.length===1 && /^rx$/i.test(levels[0].label) && !common.some(line=>line.trim())) {
+    return {common:levels[0].lines,levels:[],standard:"Rx"};
   }
   return {common,levels:levels.filter(level=>level.lines.some(line=>line.trim()))};
 }
-function showSourceLevels() {
-  const {levels}=sourceLevels(document.querySelector('[name="wod-source"]').value);
-  const select=document.querySelector('[name="source-level"]');
-  select.parentElement.hidden=levels.length===0;
-  select.innerHTML=options([["","레벨을 선택하세요"],...levels.map((level,index)=>[String(index),level.label])],"");
+let sourceReview=null;
+function reviewWodSource() {
+  const raw=document.querySelector('[name="wod-source"]').value.trim();
+  resetSourceReview();
+  if (!raw) { renderImportStatus("WOD 원문을 붙여넣어 주세요."); return; }
+  sourceReview={raw,...sourceLevels(raw),levelIndex:null};
+  renderSourceReview();
+}
+function resetSourceReview() {
+  sourceReview=null;
+  document.querySelector("#source-review").replaceChildren();
+  renderImportStatus("");
+}
+function reviewedPrescription() {
+  if (!sourceReview || (sourceReview.levels.length && sourceReview.levelIndex===null)) return null;
+  const {common,levels,levelIndex,standard}=sourceReview;
+  const level=levels[levelIndex];
+  const draft=parseWodText((level?.lines??common).join("\n"));
+  if (standard) draft.scale=standard;
+  if (level) {
+    const shared=parseWodText(common.join("\n"));
+    draft.name ||= shared.name;
+    draft.review=[...new Set([...shared.review,...draft.review])];
+    draft.scale=/^rx/i.test(level.label)?"Rx":/^foundation/i.test(level.label)?"Foundations":"Scaled";
+  }
+  return draft;
+}
+function renderSourceReview() {
+  const {levels,levelIndex}=sourceReview;
+  const draft=reviewedPrescription();
+  const result=document.querySelector("#source-review");
+  result.innerHTML=(levels.length
+    ?'<div class="records-filter" role="group" aria-label="'+tr("수행한 레벨")+'">'+levels.map(({label},index)=>
+        '<button type="button" data-action="choose-source-level" data-id="'+index+'" aria-pressed="'+(index===levelIndex)+'">'+escapeHtml(label)+'</button>').join("")+'</div>'
+    :"")+(draft?
+      '<div class="stack"><h3>'+tr("운동 처방")+'</h3>'+
+      (draft.moves.length?'<ul>'+draft.moves.map(move=>'<li>'+escapeHtml(move.name+" · "+move.amount+" "+move.unit)+'</li>').join("")+'</ul>':
+        '<p class="hint">'+tr("자동으로 읽은 동작이 없어요. 공통 구성을 확인해 주세요.")+'</p>')+
+      (draft.review.length?'<h3>'+tr("확인이 필요한 원문")+'</h3><ul>'+draft.review.map(line=>'<li>'+escapeHtml(line)+'</li>').join("")+'</ul>':"")+
+      '<button class="primary" type="button" data-action="apply-wod-source">'+tr("처방 적용")+'</button></div>':"");
 }
 function togglePendingScore() {
   const pending=document.querySelector('[name="score-pending"]').checked;
@@ -987,60 +1075,30 @@ function togglePendingScore() {
 function applyWodImport() {
   const form=document.querySelector("#record-form");
   const fields=form.elements;
-  const raw=fields["wod-source"].value.trim();
-  if (!raw) { renderImportStatus("WOD 원문을 붙여넣어 주세요."); return; }
-  const {common,levels}=sourceLevels(raw);
-  const level=levels[Number(fields["source-level"].value)];
-  if (levels.length && (fields["source-level"].value===""||!level)) {
-    renderImportStatus("수행한 레벨을 먼저 선택해 주세요.");
-    return;
-  }
-  if (fields["applied-level"].value && fields["applied-level"].value!==level?.label) {
-    renderImportStatus("수행한 레벨을 변경하려면 입력을 취소하고 다시 시작해 주세요.");
-    return;
-  }
-  const draft=parseWodText(level?level.lines.join("\n"):raw);
-  if (level) {
-    const title=parseWodText(common.join("\n")).name;
-    draft.name ||= title;
-    draft.scale=/^rx/i.test(level.label)?"Rx":/^foundation/i.test(level.label)?"Foundations":"Scaled";
-    fields["applied-level"].value=level.label;
-    if (!fields.variant.value.trim()) fields.variant.value=level.label;
-  }
+  const draft=reviewedPrescription();
+  if (!draft) return;
+  const {raw,levels,levelIndex}=sourceReview;
+  const level=levels[levelIndex];
+  fields.variant.value=level?.label??"";
+  fields["applied-level"].value=fields.variant.value;
   const hadScore=[...form.querySelectorAll('#score-fields input')].some(input=>input.value && input.name!=="extra");
   const format=draft.format||fields.format.value;
   if (draft.name && !fields.name.value.trim()) fields.name.value=draft.name;
-  if (draft.scale) fields.scale.value=draft.scale;
-  if (draft.structure && !fields.structure.value.trim()) fields.structure.value=draft.structure;
-  if (draft.minutes && !fields.minutes.value) fields.minutes.value=String(draft.minutes);
-  if (draft.review.length) {
-    const plan=fields.plan.value.trim();
-    const additions=draft.review.filter(line=>!plan.split("\n").includes(line));
-    fields.plan.value=[plan,...new Set(additions)].filter(Boolean).join("\n");
-  }
+  fields.scale.value=draft.scale||"미확인";
+  fields.structure.value=draft.structure;
+  fields.minutes.value=draft.minutes||"";
+  fields.plan.value=draft.review.join("\n");
   if (!hadScore && (draft.format||draft.scoreKind)) {
     fields.format.value=format;
     document.querySelector("#score-fields").innerHTML=scoreInputs(format,draft.scoreKind);
   }
-  const moves=document.querySelector("#moves");
-  const current=new Map();
-  for (const fieldset of moves.querySelectorAll("fieldset")) {
-    const identity=JSON.stringify(["name","amount","unit","load","standard","equipment"].map(key=>fieldset.querySelector('[name="move-'+key+'"]').value.trim()));
-    current.set(identity,(current.get(identity)??0)+1);
-  }
-  for (const move of draft.moves) {
-    const load=move.kg===null?"":String(Number((move.kg*(data.unit==="lb"?poundsPerKg:1)).toFixed(4)));
-    const identity=JSON.stringify([move.name,move.amount,move.unit,load,move.standard,move.equipment??""]);
-    if (current.get(identity)>0) {
-      current.set(identity,current.get(identity)-1);
-      continue;
-    }
-    moves.insertAdjacentHTML("beforeend",movementFields(move));
-  }
+  closeMovementPicker();
+  document.querySelector("#moves").innerHTML=draft.moves.map(movementFields).join("");
   refreshMovementOrder();
   fields["applied-source"].value=raw;
   togglePendingScore();
-  fields["needs-variant"].value=fields["needs-variant"].value==="yes"||draft.needsVariant?"yes":"";
+  fields["needs-variant"].value=draft.needsVariant?"yes":"";
+  resetSourceReview();
   const notes=[];
   if (!draft.format) notes.push(tr("운동 방식을 확인해 주세요."));
   if (!draft.moves.length) notes.push(tr("자동으로 읽은 동작이 없어요. 공통 구성을 확인해 주세요."));
@@ -1115,7 +1173,7 @@ function notify(message) {
   toastTimeout = setTimeout(()=>toast.textContent="",2800);
 }
 function top(title, subtitle, extra="") {
-  return '<header class="top"><div><div class="date">'+subtitle+'</div><h1>'+title+'</h1></div>'+extra+'</header>';
+  return '<header class="top"><div>'+(subtitle?'<div class="date">'+subtitle+'</div>':"")+'<h1>'+title+'</h1></div>'+extra+'</header>';
 }
 function weight(kg) {
   return number(data.unit==="lb" ? kg*poundsPerKg : kg)+" "+data.unit;
@@ -1155,16 +1213,19 @@ function dashboard() {
 }
 function historyRows() {
   const searchText = search.trim().toLowerCase();
-  return recordRows(sorted().filter(record=>(typeFilter==="all" || record.type===typeFilter) &&
+  return recordRows(sorted().filter(record=>record.type===typeFilter &&
     [record.name,record.date,record.note,record.plan,...(record.moves??[]).map(move=>move.name),...(catalog.find(item=>item[0]===record.name)??[])].join(" ").toLowerCase().includes(searchText)));
 }
 function historyPage() {
-  return top("운동 기록","히스토리",'<button class="primary" data-action="start">＋ 기록하기</button>')+
-    '<div class="card form-grid"><label>검색<input id="search" placeholder="WOD 이름, 날짜, 메모" value="'+escapeHtml(search)+'"></label>'+
-    '<label>종류<select id="type-filter">'+options([["all","모든 운동"],["strength","근력"],["wod","WOD"]],typeFilter)+'</select></label></div>'+
-    '<div id="history-repeat" '+(typeFilter==="strength"?"hidden":"")+'><div class="actions"><button class="secondary" data-action="repeat">지난 WOD</button></div></div>'+
-    '<section class="section card" id="history-list">'+historyRows()+'</section>'+
-    '<div class="actions"><button class="quiet" data-action="strength">근력 기록</button></div>';
+  const filters=[["wod","WOD"],["strength","근력 세션"]].map(([id,label])=>
+    '<button type="button" data-action="filter-records" data-id="'+id+'" aria-pressed="'+(typeFilter===id)+'">'+label+'</button>').join("");
+  return top("운동 기록","",'<button class="primary" data-action="start">＋ WOD 기록하기</button>')+
+    '<div class="card"><div class="records-filter" role="group" aria-label="'+tr("종류")+'">'+filters+'</div>'+
+    '<label>운동 검색<input id="search" value="'+escapeHtml(search)+'"></label></div>'+
+    '<div class="actions">'+(typeFilter==="wod"
+      ?'<button class="secondary" data-action="repeat">지난 WOD</button>'
+      :'<button class="primary" data-action="strength">근력 기록</button>')+'</div>'+
+    '<section class="section card" id="history-list">'+historyRows()+'</section>';
 }
 function options(values, selected) {
   return values.map(item=>{
@@ -1448,11 +1509,11 @@ function updateMovementLibrary() {
   results.scrollTop=0;
 }
 function importFields(record) {
-  return '<details class="wide wod-import"><summary>'+tr("WOD 원문 붙여넣기")+'</summary>'+
+  return '<details class="wide wod-import"><summary>'+tr("WOD 원문 검토")+'</summary>'+
     '<p class="hint">'+tr("CrossFit WOD의 운동 부분을 복사해서 붙여넣으세요.")+'</p>'+
     '<label>'+tr("WOD 원문")+'<textarea name="wod-source" placeholder="4 rounds for time:\n400-meter run\n20 wall-ball shots" rows="5">'+escapeHtml(record.sourceText)+'</textarea></label>'+
-    '<label hidden>'+tr("수행한 레벨")+'<select name="source-level"></select></label>'+
-    '<button class="secondary" type="button" data-action="apply-wod-source">'+tr("초안 채우기")+'</button>'+
+    '<button class="secondary" type="button" data-action="review-wod-source">'+tr("WOD 원문 검토")+'</button>'+
+    '<div id="source-review"></div>'+
     '<p id="wod-import-status" class="hint" role="status"></p></details>'+
     '<input type="hidden" name="applied-source" value="'+escapeHtml(record.sourceText)+'">'+
     '<input type="hidden" name="applied-level" value="'+escapeHtml(record.sourceLevel)+'">'+
@@ -1463,31 +1524,54 @@ function recordForm(type, entry=null, preset=null) {
   const record = entry??preset??{};
   const strength = type==="strength";
   show(entry?"기록 수정":strength?"근력 기록":record.repeat?"다시 기록":"WOD 기록",
-    '<form id="record-form" data-type="'+type+'"><div class="form-grid">'+(strength?"":importFields(record))+
-    '<label>운동 이름<input name="name" id="exercise-name" autocomplete="off" value="'+escapeHtml(record.name)+'" placeholder="'+(strength?"예: 백 스쿼트":"예: Fran")+'" required></label>'+
+    '<form id="record-form" data-type="'+type+'" data-repeat="'+Boolean(record.repeat)+'"><div class="form-grid">'+
+    '<label>'+(strength?"운동 이름":"WOD 이름")+'<input name="name" id="exercise-name" autocomplete="off" value="'+escapeHtml(record.name)+'" placeholder="'+(strength?"예: 백 스쿼트":"예: Fran")+'" required></label>'+
     '<label>운동 날짜<input type="date" name="date" value="'+(record.date??day)+'" required></label>'+
     (strength?'<div class="wide" id="exercise-matches"></div><div class="wide stack" id="sets">'+(record.sets??[undefined]).map(setFields).join("")+'</div>'+
       '<div class="wide"><button class="secondary" type="button" data-action="add-set">＋ 세트 추가</button></div>':
-      '<label>운동 방식<select name="format">'+options(wodFormats,record.format)+'</select></label>'+
-      '<label>기준<select name="scale">'+options(scales,record.scale)+'</select></label>'+
+      '<div class="wide editor-tools">'+(!entry?'<div><button class="secondary" type="button" data-action="editor-benchmarks">벤치마크 선택</button></div>':"")+importFields(record)+'</div>'+
+      '<label>결과 유형<select name="format">'+options(wodFormats,record.format)+'</select></label>'+
+      '<label>수행 기준<select name="scale">'+options(scales,record.scale)+'</select></label>'+
+      '<details class="wide wod-import prescription"><summary>운동 처방</summary><div class="form-grid">'+
       '<label class="wide">버전·수행 조건<input name="variant" value="'+escapeHtml(record.variant)+'" placeholder="예: 14 lb · 9 ft / 2025 Scaled"></label>'+
       (record.needsVariant?'<p class="hint wide">'+tr("원문에 여러 수행 기준이 있어요. PR 비교를 위해 실제 수행 조건을 적어 주세요.")+'</p>':"")+
       '<label class="wide">라운드·구간 구성<input name="structure" value="'+escapeHtml(record.structure)+'" placeholder="예: 5 rounds / Every 2 min × 6"></label>'+
       '<label class="wide">공통 구성<textarea name="plan" rows="2" placeholder="동작 또는 21-15-9, 라운드 구성, 타깃 높이 등을 적어주세요.">'+escapeHtml(record.plan)+'</textarea></label>'+
+      '<label class="wide">타임캡·제한 시간 (분)<input name="minutes" type="number" inputmode="decimal" min="0.016" max="180" step="any" value="'+(record.minutes||"")+'"></label>'+
+      '</div></details>'+
       '<div class="wide stack" id="moves">'+(record.moves??[]).map(movementFields).join("")+'</div>'+
       '<div class="wide"><button class="secondary" type="button" data-action="add-move">＋ 동작 추가</button></div><div class="wide" id="movement-picker-host"></div>'+
-      '<label class="wide">타임캡·제한 시간 (분)<input name="minutes" type="number" inputmode="decimal" min="0.016" max="180" step="any" value="'+(record.minutes||"")+'"></label>'+
       '<label class="wide pending-score"><input type="checkbox" name="score-pending" '+(record.waitingForScore?"checked":"")+'>'+tr("스코어는 나중에 입력")+'</label>'+
       '<div class="wide form-grid score-fields" id="score-fields">'+scoreInputs(record.format??"For Time",record.scoreKind??measures(record)?.kind,measures(record),record.score)+'</div>'+
       '<p class="hint wide">구성과 수행 조건을 입력해 두면 다시 했을 때 PR을 비교할 수 있어요.</p>')+
     '<label class="wide">메모<textarea name="note" rows="2" placeholder="컨디션, 동작 수정, 다음 목표">'+escapeHtml(record.note)+'</textarea></label>'+
     '</div></form>',
     '<button class="primary" type="submit" form="record-form">기록 저장</button><button type="button" class="quiet" data-action="close">취소</button>');
-  if (!strength) { showSourceLevels(); togglePendingScore(); refreshMovementOrder(); }
+  if (!strength) { resetSourceReview(); togglePendingScore(); refreshMovementOrder(); }
+}
+function benchmarkRows(action) {
+  return benchmarks.map((item,index)=>
+    '<button class="row" data-action="'+action+'" data-id="'+index+'"><span class="icon purple" aria-hidden="true">↯</span><span><b>'+item.name+'</b><span class="hint">'+item.format+' · '+escapeHtml(item.plan.replaceAll("\n"," / "))+'</span></span><span class="end">›</span></button>').join("");
 }
 function showBenchmarks() {
-  show("벤치마크 WOD",'<div class="card">'+benchmarks.map((item,index)=>
-    '<button class="row" data-action="preset" data-id="'+index+'"><span class="icon purple" aria-hidden="true">↯</span><span><b>'+item.name+'</b><span class="hint">'+item.format+' · '+escapeHtml(item.plan.replaceAll("\n"," / "))+'</span></span><span class="end">›</span></button>').join("")+'</div>');
+  show("벤치마크 WOD",'<div class="card">'+benchmarkRows("preset")+'</div>');
+}
+function chooseEditorBenchmark() {
+  const picker=document.querySelector("#editor-benchmarks");
+  picker.querySelector("h2").textContent=tr("벤치마크 선택");
+  picker.querySelector(".quiet").setAttribute("aria-label",tr("닫기"));
+  picker.querySelector(".card").innerHTML=benchmarkRows("apply-editor-benchmark");
+  picker.showModal();
+}
+function applyEditorBenchmark(item) {
+  const fields=document.querySelector("#record-form").elements;
+  const draft=benchmarkDraft(item);
+  const date=fields.date.value || day;
+  const note=fields.note.value;
+  const repeat=document.querySelector("#record-form").dataset.repeat==="true";
+  document.querySelector("#editor-benchmarks").close();
+  recordForm("wod", null, {...draft,date,note,repeat});
+  document.querySelector('[data-action="editor-benchmarks"]').focus();
 }
 function detail(record) {
   const strength = record.type==="strength";
@@ -1559,6 +1643,8 @@ function readWod(fields,record,form) {
       !minutes && (kind==="cap" || read("format")==="AMRAP")?"minutes":
       kind==="intervals" && !extra?"extra":"value";
     const input=form.elements.namedItem(invalidName);
+    const prescription=input?.closest(".prescription");
+    if (prescription) prescription.open=true;
     input?.focus({preventScroll:true});
     input?.scrollIntoView({block:"nearest"});
     fitEditorToViewport();
@@ -1612,6 +1698,10 @@ function saveRecord(event) {
     notify("운동 기록을 저장했어요.");
   }
 }
+dialog.addEventListener("invalid",event=>{
+  const details=event.target.closest(".prescription");
+  if (details) details.open=true;
+},true);
 document.addEventListener("submit",event=>{if(event.target.id==="record-form") saveRecord(event);});
 document.addEventListener("keydown",event=>{
   if (event.target.id==="movement-search" && event.key==="Enter" && !event.isComposing) event.preventDefault();
@@ -1619,7 +1709,7 @@ document.addEventListener("keydown",event=>{
 document.addEventListener("input",event=>{
   const field=event.target;
   if (field.id==="movement-search") updateMovementLibrary();
-  if (field.name==="wod-source") showSourceLevels();
+  if (field.name==="wod-source") resetSourceReview();
   if (field.id==="conversion-input") updateConversion();
   if (field.id==="search") {
     search=field.value;
@@ -1646,12 +1736,6 @@ document.addEventListener("change",event=>{
   switch(field.id) {
     case "language":
       if (store({...data,locale:field.value})) { locale=field.value; render(); }
-      break;
-    case "type-filter":
-      typeFilter=field.value;
-      document.querySelector("#history-repeat").hidden=typeFilter==="strength";
-      document.querySelector("#history-list").innerHTML=historyRows();
-    localize(document.querySelector("#history-list"));
       break;
     case "progress-name": progressName=field.value; render(); break;
     case "goal": store({...data,goal:Number(field.value)}); render(); break;
@@ -1726,9 +1810,25 @@ document.addEventListener("click",event=>{
     }
     case "start": start(); break;
     case "strength": case "wod": recordForm(action); break;
+    case "filter-records":
+      typeFilter=id;
+      render();
+      document.querySelector('.records-filter [aria-pressed="true"]').focus();
+      break;
     case "benchmarks": showBenchmarks(); break;
+    case "editor-benchmarks": chooseEditorBenchmark(); break;
+    case "apply-editor-benchmark": applyEditorBenchmark(benchmarks[Number(id)]); break;
     case "preset": recordForm("wod",null,benchmarkDraft(benchmarks[Number(id)])); break;
-    case "apply-wod-source": applyWodImport(); break;
+    case "review-wod-source": reviewWodSource(); break;
+    case "choose-source-level":
+      sourceReview.levelIndex=Number(id);
+      renderSourceReview();
+      document.querySelector('#source-review [aria-pressed="true"]').focus();
+      break;
+    case "apply-wod-source":
+      applyWodImport();
+      document.querySelector('[data-action="review-wod-source"]').focus();
+      break;
     case "detail": if(record) detail(record); break;
     case "edit": if(record) recordForm(record.type,record); break;
     case "delete":

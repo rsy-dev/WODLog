@@ -1,0 +1,20 @@
+page: cef2d1c7-8024-4cb4-bf9e-4f58aee9e94d
+WODLog — http://localhost:8770/#/history
+- generic
+  - generic
+    - generic
+      - generic
+        - generic
+          - heading "ورزش کا ریکارڈ" [level=2, ref=e20]
+          - button "Log a WOD" [ref=e21]
+        - group
+          - textbox "Search workouts" [ref=e22]
+          - generic
+            - checkbox "WOD" [checked=true, ref=e23]
+            - checkbox "Strength sessions" [checked=false, ref=e24]
+            - button "Past WODs" [ref=e25]
+          - StaticText "No WODs yet. Add one to log a result."
+      - button "Today" [ref=e16]
+      - button "Log" [ref=e17]
+      - button "Stats" [ref=e18]
+      - button "ترتیبات" [ref=e19]
