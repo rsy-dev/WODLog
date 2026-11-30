@@ -14,6 +14,8 @@ This narrower scope is intended to remove the Families advertising workflow from
 - AdMob/UMP dependency, banner widget, privacy-options control, app IDs, and release workflow ad-ID inputs removed from the candidate.
 - Android cloud backup and device-to-device transfer are disabled; workout records will not automatically migrate to a new Android device.
 - Draft bilingual privacy policy and Data safety mapping added.
+- A new candidate upload key is stored in GitHub Actions secrets; the public certificate fingerprint is recorded. It is not yet registered with Play App Signing.
+- A bilingual static privacy page is included at `web/privacy-policy.html`; publish it through the existing GitHub Pages workflow after the release branch is merged.
 - Preliminary Setvoryn brand-screening results and their limits recorded.
 
 ## Still required before production submission
