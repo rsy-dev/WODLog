@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'ad_privacy.dart';
 
 /// No production ad path until real app/unit IDs and consent are configured.
 String? testBannerUnit({
@@ -20,11 +23,21 @@ String? testBannerUnit({
 }
 
 /// One anchored banner at the end of the home content.
-class HomeBanner extends StatelessWidget {
+class HomeBanner extends ConsumerWidget {
   const HomeBanner({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final privacy = ref.watch(adPrivacyProvider);
+    return AnimatedBuilder(
+      animation: privacy,
+      builder: (context, _) => privacy.ready
+          ? _buildBanner(context, privacy)
+          : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _buildBanner(BuildContext context, AdPrivacyController privacy) {
     final unit = testBannerUnit(
       platform: defaultTargetPlatform,
       web: kIsWeb,
@@ -47,6 +60,7 @@ class HomeBanner extends StatelessWidget {
           key: ValueKey((unit, width, MediaQuery.orientationOf(context))),
           unit: unit,
           width: width,
+          privacy: privacy,
         );
       },
     );
@@ -54,48 +68,65 @@ class HomeBanner extends StatelessWidget {
 }
 
 class _Banner extends StatefulWidget {
-  const _Banner({required this.unit, required this.width, super.key});
+  const _Banner({
+    required this.unit,
+    required this.width,
+    required this.privacy,
+    super.key,
+  });
   final String unit;
   final int width;
+  final AdPrivacyController privacy;
 
   @override
   State<_Banner> createState() => _BannerState();
 }
 
 class _BannerState extends State<_Banner> {
-  static Future<InitializationStatus>? _initialization;
-  static bool _initialized = false;
   BannerAd? _ad;
   bool _loaded = false;
 
   @override
   void initState() {
     super.initState();
+    widget.privacy.addListener(_privacyChanged);
     unawaited(_load());
+  }
+
+  void _privacyChanged() {
+    if (!widget.privacy.ready) {
+      _removeAd();
+      if (mounted) setState(() => _loaded = false);
+    }
   }
 
   Future<void> _load() async {
     try {
-      if (!_initialized) {
-        await (_initialization ??= MobileAds.instance.initialize());
-        _initialized = true;
-      }
-      if (!mounted) return;
+      if (!widget.privacy.ready || !mounted) return;
       final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
         widget.width,
       );
-      if (!mounted || size == null || size.height <= 0) return;
+      if (!mounted ||
+          !widget.privacy.ready ||
+          size == null ||
+          size.height <= 0) {
+        return;
+      }
       final ad = BannerAd(
         adUnitId: widget.unit,
         size: size,
-        request: const AdRequest(),
+        request: const AdRequest(nonPersonalizedAds: true),
         listener: BannerAdListener(
           onAdLoaded: (ad) {
-            if (!mounted || !identical(ad, _ad)) return;
+            if (!mounted || !widget.privacy.ready || !identical(ad, _ad)) {
+              return;
+            }
             setState(() => _loaded = true);
           },
           onAdFailedToLoad: (ad, error) {
-            if (!mounted || !identical(ad, _ad)) return;
+            if (!mounted || !widget.privacy.ready || !identical(ad, _ad)) {
+              return;
+            }
             _removeAd();
             setState(() => _loaded = false);
           },
@@ -104,7 +135,6 @@ class _BannerState extends State<_Banner> {
       _ad = ad;
       await ad.load();
     } catch (_) {
-      if (!_initialized) _initialization = null;
       // Ads never block local workout logging, including plugin/network errors.
       if (mounted) {
         _removeAd();
@@ -121,6 +151,7 @@ class _BannerState extends State<_Banner> {
 
   @override
   void dispose() {
+    widget.privacy.removeListener(_privacyChanged);
     _removeAd();
     super.dispose();
   }

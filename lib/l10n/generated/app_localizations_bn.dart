@@ -639,4 +639,36 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get resources => 'Resources';
+
+  @override
+  String get adAgeTitle => 'Age range';
+
+  @override
+  String get adAgeDescription =>
+      'Choose your age range. You can use all workout features without answering. Your choice stays on this device for this app session; we do not ask for your date of birth.';
+
+  @override
+  String get adAgeUnder18 => 'Under 18';
+
+  @override
+  String get adAgeAdult => '18 or older';
+
+  @override
+  String get adAgeDeclined => 'Prefer not to say';
+
+  @override
+  String get adAgeRecorded => 'Age range recorded for this session.';
+
+  @override
+  String get adPrivacyOptions => 'Ad privacy choices';
+
+  @override
+  String get adPrivacyRetry => 'Retry privacy check';
+
+  @override
+  String get adPrivacyFailure =>
+      'The privacy check could not finish. Ads remain off.';
+
+  @override
+  String get adStopSession => 'Stop ads for this session';
 }

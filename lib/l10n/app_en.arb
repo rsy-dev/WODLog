@@ -254,5 +254,15 @@
   "recordsTab": "Log",
   "settingsEyebrow": "Preferences",
   "weightUnitDescription": "Applies to workout loads, logs and stats.",
-  "resources": "Resources"
+  "resources": "Resources",
+  "adAgeTitle": "Age range",
+  "adAgeDescription": "Choose your age range. You can use all workout features without answering. Your choice stays on this device for this app session; we do not ask for your date of birth.",
+  "adAgeUnder18": "Under 18",
+  "adAgeAdult": "18 or older",
+  "adAgeDeclined": "Prefer not to say",
+  "adAgeRecorded": "Age range recorded for this session.",
+  "adPrivacyOptions": "Ad privacy choices",
+  "adPrivacyRetry": "Retry privacy check",
+  "adPrivacyFailure": "The privacy check could not finish. Ads remain off.",
+  "adStopSession": "Stop ads for this session"
 }

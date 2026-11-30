@@ -223,5 +223,15 @@
   "recordsTab": "기록",
   "settingsEyebrow": "환경설정",
   "weightUnitDescription": "운동 중량과 기록, 통계에 적용됩니다.",
-  "resources": "자료"
+  "resources": "자료",
+  "adAgeTitle": "연령대",
+  "adAgeDescription": "연령대를 선택해 주세요. 답하지 않아도 모든 운동 기능을 이용할 수 있습니다. 선택은 이번 앱 실행 동안 기기에만 보관되며 생년월일은 수집하지 않습니다.",
+  "adAgeUnder18": "18세 미만",
+  "adAgeAdult": "18세 이상",
+  "adAgeDeclined": "응답하지 않음",
+  "adAgeRecorded": "이번 앱 실행 동안 연령대가 저장되었습니다.",
+  "adPrivacyOptions": "광고 개인정보 선택",
+  "adPrivacyRetry": "개인정보 확인 다시 시도",
+  "adPrivacyFailure": "개인정보 확인을 완료하지 못했습니다. 광고는 표시되지 않습니다.",
+  "adStopSession": "이번 앱 실행 동안 광고 중지"
 }

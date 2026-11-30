@@ -10,12 +10,30 @@ loads, or after load failure, its slot occupies no space. Ads never gate logging
 
 ## Safe defaults
 
-Android and iOS debug builds request Google's dedicated test ads. A locally signed device QA build can explicitly opt in to the same sample ads with `--dart-define=ADMOB_DEVICE_QA=true`. Keep this define disabled in store builds.
-`flutter run --dart-define=ADMOB_TEST_ADS=false` disables them for local QA.
-Without the device QA define, profile and release builds do not initialize or request ads. Web and desktop never request ads.
-There is deliberately no production ID override or live-ad activation switch.
-The checked-in native app IDs and Dart banner IDs are Google's public samples,
-not credentials. Do not replace them merely to test ads; never click live ads.
+Android and iOS debug builds can request Google's dedicated test ads only after
+an explicit adult (18+) choice in Settings and a successful current-session UMP
+check. The optional, neutral age screen collects no DOB and does not persist the
+answer. All workout features remain usable without answering. Under-18, unanswered,
+and declined choices make no UMP/ad request or explicit Mobile Ads initialization.
+The answer cannot be changed to adult later in the same process.
+
+`ADMOB_TEST_ADS=false` disables test ads. `ADMOB_DEVICE_QA=true` permits sample ads
+in a controlled local device QA build, but does not bypass age or privacy checks.
+Never distribute that define in a store build. Normal profile/release builds still
+have no ad activation path, no approved market list, and no production IDs.
+Web/desktop do not request ads. SDK initialization follows a fresh successful UMP
+update, form completion if needed, known privacy-options status, and
+`canRequestAds() == true`. Errors fail closed without a cached-consent fallback.
+The request configuration caps content at G before initialization; banner requests
+explicitly select non-personalized ads. Under-18 requests are suppressed entirely,
+so there is no child consent form or child ad request to tag.
+
+Adult privacy options appear in Settings when required. Opening them or stopping
+the session removes the banner; consent is rechecked before another ad. Entering
+the background ends ad serving for the process to reduce shared-device carryover.
+Privacy options remain accessible to that adult after stopping. Google has no SDK
+shutdown API here: stopping ads does not prove the already initialized native SDK
+has unloaded. See [the audit and release gates](adult-ads-audit.md).
 
 ## Account setup needed before live monetization
 
@@ -33,10 +51,9 @@ not credentials. Do not replace them merely to test ads; never click live ads.
    for this banner integration.
 
 Live ads remain disabled pending that configuration **and a reviewed activation
-change**: wire actual native app IDs and platform banner IDs together, update
-consent information on each launch, present UMP forms when required, check
-`canRequestAds()` before SDK initialization/ad requests, and provide a visible
-privacy-options entry point when UMP requires it. Test consent grant/refusal,
+change**: wire actual native app IDs and platform banner IDs together, approve a specific
+market list and enforce distribution restrictions, and validate this UMP/age
+flow against the real account configuration. Test consent grant/refusal,
 withdrawal, errors and regional messages using registered test devices. Update
 store privacy disclosures and the privacy policy for the actual configuration.
 Do not claim the current test-only implementation is production-consent-ready.

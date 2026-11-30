@@ -12,6 +12,7 @@ import '../workout/presentation/localized_decimal.dart';
 import '../workout/presentation/movement_category_label.dart';
 import 'display_preferences.dart';
 import 'weight_unit.dart';
+import '../ads/ad_privacy_card.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -302,6 +303,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 12),
+          const AdPrivacyCard(),
         ],
       ),
     );

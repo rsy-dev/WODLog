@@ -7,6 +7,10 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 // ignore: implementation_imports
 import 'package:google_mobile_ads/src/ad_instance_manager.dart';
 import 'package:wodlog/features/ads/home_banner.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wodlog/features/ads/ad_privacy.dart';
+
+import 'fake_ad_gateway.dart';
 
 void main() {
   test('only debug mobile builds can request Google test inventory', () {
@@ -43,7 +47,10 @@ void main() {
     StandardMethodCodec(AdMessageCodec()),
   );
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() {
+  late AdPrivacyController privacy;
+  setUp(() async {
+    privacy = AdPrivacyController(FakeAdGateway(), environmentAllowed: true);
+    await privacy.selectAge(AgeRange.adult);
     calls.clear();
     failLoad = false;
     adaptiveHeight = 50;
@@ -62,6 +69,7 @@ void main() {
         });
   });
   tearDown(() {
+    privacy.dispose();
     debugDefaultTargetPlatformOverride = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
@@ -72,17 +80,20 @@ void main() {
     double height = 800,
     bool active = true,
     double keyboard = 0,
-  }) => MaterialApp(
-    home: MediaQuery(
-      data: MediaQueryData(
-        size: Size(width, height),
-        viewInsets: EdgeInsets.only(bottom: keyboard),
-      ),
-      child: TickerMode(
-        enabled: active,
-        child: Align(
-          alignment: Alignment.topLeft,
-          child: SizedBox(width: width, child: const HomeBanner()),
+  }) => ProviderScope(
+    overrides: [adPrivacyProvider.overrideWithValue(privacy)],
+    child: MaterialApp(
+      home: MediaQuery(
+        data: MediaQueryData(
+          size: Size(width, height),
+          viewInsets: EdgeInsets.only(bottom: keyboard),
+        ),
+        child: TickerMode(
+          enabled: active,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(width: width, child: const HomeBanner()),
+          ),
         ),
       ),
     ),
@@ -139,6 +150,10 @@ void main() {
     await tester.pumpAndSettle();
     final first = calls.lastWhere((c) => c.method == 'loadBannerAd');
     expect(
+      (first.arguments['request'] as AdRequest).nonPersonalizedAds,
+      isTrue,
+    );
+    expect(
       first.arguments['adUnitId'],
       'ca-app-pub-3940256099942544/9214589741',
     );
@@ -151,4 +166,21 @@ void main() {
     expect(calls.where((c) => c.method == 'disposeAd'), hasLength(2));
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'unknown age has no SDK calls and revocation disposes the banner',
+    (tester) async {
+      privacy.dispose();
+      privacy = AdPrivacyController(FakeAdGateway(), environmentAllowed: true);
+      await tester.pumpWidget(host());
+      await tester.pumpAndSettle();
+      expect(calls, isEmpty);
+      await privacy.selectAge(AgeRange.adult);
+      await tester.pumpAndSettle();
+      expect(calls.where((c) => c.method == 'loadBannerAd'), hasLength(1));
+      privacy.stop();
+      await tester.pumpAndSettle();
+      expect(calls.where((c) => c.method == 'disposeAd'), hasLength(1));
+      expect(find.byType(AdWidget), findsNothing);
+    },
+  );
 }
