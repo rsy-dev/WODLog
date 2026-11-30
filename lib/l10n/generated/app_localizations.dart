@@ -1320,6 +1320,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resources'**
   String get resources;
+
+  /// No description provided for @adAgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Age range'**
+  String get adAgeTitle;
+
+  /// No description provided for @adAgeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your age range. You can use all workout features without answering. Your choice stays on this device for this app session; we do not ask for your date of birth.'**
+  String get adAgeDescription;
+
+  /// No description provided for @adAgeUnder18.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18'**
+  String get adAgeUnder18;
+
+  /// No description provided for @adAgeAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'18 or older'**
+  String get adAgeAdult;
+
+  /// No description provided for @adAgeDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get adAgeDeclined;
+
+  /// No description provided for @adAgeRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Age range recorded for this session.'**
+  String get adAgeRecorded;
+
+  /// No description provided for @adPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get adPrivacyOptions;
+
+  /// No description provided for @adPrivacyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry privacy check'**
+  String get adPrivacyRetry;
+
+  /// No description provided for @adPrivacyFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The privacy check could not finish. Ads remain off.'**
+  String get adPrivacyFailure;
+
+  /// No description provided for @adStopSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop ads for this session'**
+  String get adStopSession;
 }
 
 class _AppLocalizationsDelegate

@@ -616,4 +616,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get resources => '자료';
+
+  @override
+  String get adAgeTitle => '연령대';
+
+  @override
+  String get adAgeDescription =>
+      '연령대를 선택해 주세요. 답하지 않아도 모든 운동 기능을 이용할 수 있습니다. 선택은 이번 앱 실행 동안 기기에만 보관되며 생년월일은 수집하지 않습니다.';
+
+  @override
+  String get adAgeUnder18 => '18세 미만';
+
+  @override
+  String get adAgeAdult => '18세 이상';
+
+  @override
+  String get adAgeDeclined => '응답하지 않음';
+
+  @override
+  String get adAgeRecorded => '이번 앱 실행 동안 연령대가 저장되었습니다.';
+
+  @override
+  String get adPrivacyOptions => '광고 개인정보 선택';
+
+  @override
+  String get adPrivacyRetry => '개인정보 확인 다시 시도';
+
+  @override
+  String get adPrivacyFailure => '개인정보 확인을 완료하지 못했습니다. 광고는 표시되지 않습니다.';
+
+  @override
+  String get adStopSession => '이번 앱 실행 동안 광고 중지';
 }
