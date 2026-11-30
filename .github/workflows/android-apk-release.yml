@@ -14,14 +14,6 @@ on:
         description: "Android version code override for a candidate artifact"
         type: string
         default: ""
-      admob_android_app_id:
-        description: "Android production AdMob app ID for a candidate artifact"
-        type: string
-        default: ""
-      admob_android_banner_unit:
-        description: "Android production AdMob banner unit for a candidate artifact"
-        type: string
-        default: ""
       publish_play:
         description: "Upload the signed AAB to Google Play internal testing"
         type: boolean
@@ -44,7 +36,7 @@ jobs:
     if: >-
       github.ref_type == 'tag' || github.ref == 'refs/heads/main' ||
       (github.event_name == 'workflow_dispatch' &&
-       github.ref == 'refs/heads/rsy-dev/play-admob-integration' &&
+       github.ref == 'refs/heads/release-evidence-draft' &&
        inputs.candidate_artifact && !inputs.publish_play && !inputs.publish_testflight)
     runs-on: ubuntu-latest
     steps:
@@ -122,16 +114,12 @@ jobs:
         env:
           CANDIDATE_ARTIFACT: ${{ inputs.candidate_artifact }}
           ANDROID_BUILD_NUMBER: ${{ inputs.android_build_number }}
-          ADMOB_ANDROID_APP_ID: ${{ inputs.admob_android_app_id }}
-          ADMOB_ANDROID_BANNER_UNIT: ${{ inputs.admob_android_banner_unit }}
         run: |
           set -euo pipefail
           args=(--release --no-pub)
           if [[ "$CANDIDATE_ARTIFACT" == true ]]; then
             [[ "$ANDROID_BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]]
             args+=("--build-number=$ANDROID_BUILD_NUMBER")
-            args+=("--dart-define=ADMOB_ANDROID_APP_ID=$ADMOB_ANDROID_APP_ID")
-            args+=("--dart-define=ADMOB_ANDROID_BANNER_UNIT=$ADMOB_ANDROID_BANNER_UNIT")
           fi
           flutter build apk "${args[@]}"
           flutter build appbundle "${args[@]}"
