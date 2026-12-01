@@ -13,6 +13,8 @@ import '../workout/presentation/movement_category_label.dart';
 import 'display_preferences.dart';
 import 'weight_unit.dart';
 
+import '../ads/ad_consent.dart';
+
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -53,7 +55,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ? '—'
         : number.format(display.value!.weeklyGoal);
     return Scaffold(
-      appBar: AppBar(title: const Text('WODLog')),
+      appBar: AppBar(title: Text(l10n.appTitle)),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           16,
@@ -239,6 +241,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             color: WodLogColors.surface,
             child: Column(
               children: [
+                ListenableBuilder(
+                  listenable: adConsent,
+                  builder: (context, _) => adConsent.privacyOptionsRequired
+                      ? ListTile(
+                          leading: const Icon(Icons.privacy_tip_outlined),
+                          title: Text(
+                            l10n.localeName.startsWith('ko')
+                                ? '광고 개인정보 보호 설정'
+                                : 'Ad privacy options',
+                          ),
+                          onTap: adConsent.showPrivacyOptions,
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(
+                    MaterialLocalizations.of(context).licensesPageTitle,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: l10n.appTitle,
+                  ),
+                ),
                 ListTile(
                   leading: const Icon(
                     Icons.fitness_center,

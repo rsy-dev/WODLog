@@ -1,5 +1,5 @@
 name: wodlog
-description: "A local-first CrossFit workout log."
+description: "A local-first functional fitness workout log."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -44,6 +44,7 @@ dependencies:
   path_provider: ^2.1.6
   path: ^1.9.1
   shared_preferences: ^2.5.6
+  google_mobile_ads: ^9.2.0
 
 dev_dependencies:
   flutter_test:

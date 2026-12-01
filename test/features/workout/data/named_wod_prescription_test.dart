@@ -6,71 +6,19 @@ import 'package:wodlog/features/workout/data/wod_prescription.dart';
 import 'package:wodlog/features/workout/data/wod_repository.dart';
 
 void main() {
-  Map<String, NamedWodPrescription> catalog([BenchmarkStandard? standard]) => {
-    for (final entry in NamedWodCatalog.prescriptions(standard: standard))
-      entry.id: entry,
-  };
-
-  test('all eleven benchmarks include source, version and stable IDs', () {
-    final entries = catalog();
+  test('bundled examples use original IDs and editable prescriptions', () {
     expect(
-      entries.keys,
-      unorderedEquals([
-        'fran',
-        'cindy',
-        'grace',
-        'annie',
-        'dt',
-        'helen',
-        'karen',
-        'diane',
-        'murph',
-        'fight_gone_bad',
-        'tabata_this',
-      ]),
+      NamedWodCatalog.templates.map((template) => template.draft.sourceVersion),
+      ['step_and_press@1', 'short_row_circuit@1'],
     );
-    for (final template in entries.values) {
-      expect(Uri.parse(template.sourceUrl).host, endsWith('crossfit.com'));
-      expect(template.draft.sourceVersion, startsWith('${template.id}@'));
-      expect(
-        template.draft.movements.every((m) => m.movementId != null),
-        isTrue,
-      );
+    for (final template in NamedWodCatalog.templates) {
+      final draft = NamedWodCatalog.draftFor(template.name);
+      expect(draft.title, template.name);
+      expect(draft.sourceCollection, 'WODLog examples');
+      expect(draft.movements, isNotEmpty);
+      expect(draft.version, WodVersion.unknown);
     }
-  });
-
-  test('load and target variants need explicit selection', () {
-    final pending = catalog()['karen']!;
-    expect(pending.confirmations, isNotEmpty);
-    expect(pending.draft.movements.single.weightKg, isNull);
-    final women = catalog(BenchmarkStandard.women)['karen']!;
-    final men = catalog(BenchmarkStandard.men)['karen']!;
-    expect(women.confirmations, isEmpty);
-    expect(women.draft.movements.single.weightKg, closeTo(6.35, .01));
-    expect(men.draft.movements.single.weightKg, closeTo(9.07, .01));
-    expect(women.draft.movements.single.standard, contains('9 ft'));
-    expect(men.draft.movements.single.standard, contains('10 ft'));
-    expect(women.draft.version, WodVersion.unknown);
-  });
-
-  test('Murph and station workouts retain distinct rules', () {
-    final entries = catalog(BenchmarkStandard.men);
-    final murph = entries['murph']!;
-    expect(murph.confirmations, hasLength(2));
-    expect(murph.draft.movements.map((m) => m.movementId), [
-      'run',
-      'pull_up',
-      'push_up',
-      'air_squat',
-      'run',
-    ]);
-    final fight = entries['fight_gone_bad']!;
-    final tabata = entries['tabata_this']!;
-    expect(fight.scoring, BenchmarkScoring.totalStationPoints);
-    expect(fight.draft.intervalCount, 15);
-    expect(tabata.scoring, BenchmarkScoring.sumOfStationMinimums);
-    expect(tabata.draft.intervalCount, 40);
-    expect(tabata.draft.movements[1].unit, WodQuantityUnit.calories);
+    expect(NamedWodCatalog.draftFor('Fran').movements, isEmpty);
   });
 
   test(
@@ -88,7 +36,16 @@ void main() {
               updatedAt: 1,
             ),
           );
-      final original = catalog(BenchmarkStandard.women)['fran']!.draft;
+      const original = WodPrescription(
+        title: 'Fran',
+        sourceVersion: 'fran@1',
+        structure: WodStructure.forTime,
+        scoreKind: WodScoreKind.time,
+        rawText: 'User-provided workout text',
+        movements: [
+          WodMovementPrescription(name: 'Thruster', quantities: [21, 15, 9]),
+        ],
+      );
       final repository = WodRepository(database);
       await repository.saveConfirmed(
         attemptId: 'first',
@@ -111,11 +68,6 @@ void main() {
       expect(draft.toJson().keys, isNot(contains('attemptId')));
       expect(draft.toJson().keys, isNot(contains('score')));
       expect(await repository.searchRecords('Fran'), hasLength(1));
-      final revised = catalog(BenchmarkStandard.men)['fran']!.draft;
-      expect(
-        revised.movements.first.weightKg,
-        isNot(original.movements.first.weightKg),
-      );
       expect(
         (await repository.getRecord('first'))!.prescription.toJson(),
         original.toJson(),

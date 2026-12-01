@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "appTitle": "WODLog",
+  "appTitle": "Setvoryn",
   "todayWorkout": "Entraînement du jour",
   "workoutDate": "{date}",
   "@workoutDate": {
